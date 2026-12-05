@@ -1,9 +1,9 @@
 /* ROB RUN Field Manual — interactive map engine (Leaflet CRS.Simple) */
 const base = window.__BASE || '/robrun-wiki';
 const MAPS = {
-  'looty-bay':   { name: 'Looty Bay (City)', img: 'looty-bay.svg', w: 2048, h: 1536 },
-  'desert':      { name: 'Global Desert', img: 'desert.svg', w: 2048, h: 1536 },
-  'motel':       { name: "Lenny's Motel", img: 'motel.svg', w: 1200, h: 800 },
+  'looty-bay':   { name: 'Looty Bay (City)', img: 'looty-bay.webp', w: 4096, h: 3355 },
+  'desert':      { name: 'Global Desert', img: 'desert.webp', w: 2694, h: 1984 },
+  'motel':       { name: "Lenny's Motel", img: 'motel.webp', w: 2048, h: 1205 },
   'sales-center':{ name: 'Sales Center / Hangar', img: 'sales-center.svg', w: 1200, h: 800 },
   'prison':      { name: 'Prison', img: 'prison.svg', w: 1200, h: 800 },
 };
