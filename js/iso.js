@@ -78,7 +78,7 @@ async function show(mapId) {
   stage.style.height = B.h + 'px';
   stage.style.marginLeft = (-B.w / 2) + 'px';
   stage.style.marginTop = (-B.h / 2) + 'px';
-  stage.style.backgroundImage = `url(${base}/maps/${mapId}-flat.svg)`;
+  stage.style.backgroundImage = `url(${base}/${B.img})`;
   stage.style.transform = `rotateX(${RX}deg) rotateZ(${RZ}deg)`;
   for (const b of B.buildings) stage.appendChild(box(b));
   renderPins();

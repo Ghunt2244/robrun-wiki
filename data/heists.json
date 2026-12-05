@@ -12,7 +12,7 @@
  {
   "name": "Art Gallery",
   "id": "art-gallery",
-  "district": "Palm Side",
+  "district": "Parkside",
   "size": "Large business",
   "description": "The central art gallery in Looty Bay, displaying priceless works of art.",
   "howTo": "The gallery has two ways in: the Keycard (Variant 6) opens the vault with 2 large safes. With a Glass Cutter you steal the exhibit, and you do not need the Keycard for that. All steps are below under \"How the heist works\".",
@@ -52,21 +52,21 @@
  {
   "name": "Grand Hotel (Lambo Heist)",
   "id": "grand-hotel",
-  "district": null,
+  "district": "Sunny Beach",
   "size": "Large business",
-  "description": "Named by the developers and the community as a major hotel heist (the 'Lambo Heist'). No verified walkthrough or loot table yet.",
-  "howTo": null,
+  "description": "The most prestigious hotel in Looty Bay. Confirmed in game files as a major loot building; dev-named \"Lambo Heist\".",
+  "howTo": "A walkthrough is still missing: entry, crew, timing and police response. If you know, add it with \"Correct or add\".",
   "specialJob": null,
-  "evidence": "reported"
+  "evidence": "confirmed"
  },
  {
-  "name": "Police Evidence Vault",
+  "name": "Police Station (Evidence & Armory)",
   "id": "police-evidence-vault",
-  "district": null,
+  "district": "Parkside",
   "size": null,
-  "description": "Police armories and evidence storage are listed as robbery targets in developer posts. Exact location, entry tools and payout are not verified yet.",
-  "howTo": null,
+  "description": "Looty Bay's central police department. Confirmed in game files; police armories are listed heist targets.",
+  "howTo": "The armory ID Card trades for Evidence at the Barter dealer. Full walkthrough still needed.",
   "specialJob": null,
-  "evidence": "reported"
+  "evidence": "confirmed"
  }
 ]

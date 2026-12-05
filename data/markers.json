@@ -6,8 +6,8 @@
   "subcategory": "bank",
   "title": "Looty Bay Bank",
   "coords": [
-   1135,
-   685
+   3178,
+   1142
   ],
   "requiredTool": "Drill + 3\u00d7 Mini Drill + Bank ID Card",
   "respawnSec": null,
@@ -22,7 +22,7 @@
    }
   ],
   "imageUrl": null,
-  "notes": "Downtown. 3 large safes, 12 deposit boxes. Gold Vault special job. Open a bank account here as a Civilian to unlock laundering.",
+  "notes": "Downtown. The city's main bank: vault door plus key-locked side entrance, safes and deposit boxes inside. Open an account here as a Civilian to unlock laundering.",
   "confidence": "confirmed-location"
  },
  {
@@ -32,8 +32,8 @@
   "subcategory": "gallery",
   "title": "Art Gallery (BIG EGG)",
   "coords": [
-   1690,
-   635
+   2099,
+   2674
   ],
   "requiredTool": "Glass Cutter (3 Code Tablets at Barter) or Keycard V6",
   "respawnSec": null,
@@ -44,7 +44,41 @@
    }
   ],
   "imageUrl": null,
-  "notes": "Palm Side. Exhibit Theft special job: the Faberg\u00e9 egg display piece. Keycard opens vault with 2 large safes.",
+  "notes": "Parkside. Exhibit Theft special job: the Faberg\u00e9 egg display piece. Keycard V6 opens the vault with 2 large safes.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-grand-hotel",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "hotel",
+  "title": "Grand Hotel (Lambo Heist)",
+  "coords": [
+   1096,
+   1638
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. The most prestigious hotel in the city; confirmed in game files as a major loot building. Dev-named 'Lambo Heist'.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-police-station",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "police",
+  "title": "Police Station",
+  "coords": [
+   1934,
+   2313
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Parkside. Central police department with the armory. Armory ID Card trades for Evidence at the Barter.",
   "confidence": "confirmed-location"
  },
  {
@@ -54,31 +88,14 @@
   "subcategory": "mansion",
   "title": "Aristocrat's Mansion",
   "coords": [
-   455,
-   330
+   1003,
+   774
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Loraine Hills. High-tier residential target.",
-  "confidence": "confirmed-location"
- },
- {
-  "id": "heist-cottage5",
-  "mapId": "looty-bay",
-  "category": "heist",
-  "subcategory": "cottage",
-  "title": "Cottage No. 5",
-  "coords": [
-   330,
-   520
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Loraine Hills residential target.",
+  "notes": "Loraine Hills. Lavish mansion in the upscale district; high-tier residential target.",
   "confidence": "confirmed-location"
  },
  {
@@ -88,8 +105,42 @@
   "subcategory": "cottage",
   "title": "Luxury Cottage",
   "coords": [
-   560,
-   540
+   1199,
+   661
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Loraine Hills. Top-standard luxury residence.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-cottage3",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "cottage",
+  "title": "Cottage No. 3",
+  "coords": [
+   1362,
+   653
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Loraine Hills. Rumor: the owner collected rare items.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-cottage4",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "cottage",
+  "title": "Cottage No. 4",
+  "coords": [
+   1327,
+   882
   ],
   "requiredTool": null,
   "respawnSec": null,
@@ -99,71 +150,343 @@
   "confidence": "confirmed-location"
  },
  {
-  "id": "shop-pharmacy",
+  "id": "heist-cottage5",
   "mapId": "looty-bay",
-  "category": "vendor",
-  "subcategory": "pharmacy",
-  "title": "Pharmacy (Sunny Beach)",
+  "category": "heist",
+  "subcategory": "cottage",
+  "title": "Cottage No. 5",
   "coords": [
-   880,
-   1065
+   1183,
+   839
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Sunny Beach. Safe Key Pharmacy Sunny Beach exists in the key database.",
+  "notes": "Loraine Hills residential target.",
   "confidence": "confirmed-location"
  },
  {
-  "id": "shop-gun-east",
+  "id": "heist-jewelry-east",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "jewelry",
+  "title": "Jewelry Store: East",
+  "coords": [
+   3248,
+   2180
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Downtown. Brittany jewelry branch with one-of-a-kind pieces.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-jewelry-west",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "jewelry",
+  "title": "Jewelry Store: West",
+  "coords": [
+   836,
+   1960
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. Brittany jewelry branch with one-of-a-kind pieces.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-strip-club",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "club",
+  "title": "Strip Club",
+  "coords": [
+   703,
+   2356
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach nightlife target.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-gas-station",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "gas",
+  "title": "Gas Station",
+  "coords": [
+   2867,
+   1929
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Downtown. Gas station with repair shop; officers like to stop here.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-reef-hotel",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "hotel",
+  "title": "Reef Hotel",
+  "coords": [
+   1002,
+   2401
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. The blue hotel overlooking the ocean.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-seasons-hotel",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "hotel",
+  "title": "Seasons Hotel",
+  "coords": [
+   1264,
+   2397
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. The yellow hotel overlooking the pier.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-conv-dt-center",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "store",
+  "title": "Convenience Store \u00b7 Downtown \u00b7 Center",
+  "coords": [
+   3548,
+   1994
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Downtown business district.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-conv-dt-north",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "store",
+  "title": "Convenience Store \u00b7 Downtown \u00b7 North",
+  "coords": [
+   3680,
+   1481
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Downtown resort side.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-conv-sb",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "store",
+  "title": "Convenience Store \u00b7 Sunny Beach",
+  "coords": [
+   937,
+   2034
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-electronics-dt",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "store",
+  "title": "Electronics Store \u00b7 Downtown",
+  "coords": [
+   2806,
+   1519
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Emporium east branch: smartphones, laptops.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-electronics-sb",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "store",
+  "title": "Electronics Store \u00b7 Sunny Beach",
+  "coords": [
+   1355,
+   2162
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Emporium west branch: smartphones, laptops.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-rusty-burgers",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "food",
+  "title": "Rusty Burgers Caf\u00e9",
+  "coords": [
+   2875,
+   2194
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Downtown burger joint.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-ocean-breeze",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "food",
+  "title": "Ocean Breeze Caf\u00e9",
+  "coords": [
+   1132,
+   3032
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. Small caf\u00e9 on the pier.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "gun-shop-east",
   "mapId": "looty-bay",
   "category": "vendor",
   "subcategory": "gun-shop",
-  "title": "Gun Shop East",
+  "title": "Gun Shop: East",
   "coords": [
-   1865,
-   857
+   3463,
+   2642
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Room Key Gun Shop East exists in the key database.",
+  "notes": "Downtown. Coastal Eagle east branch.",
   "confidence": "confirmed-location"
  },
  {
-  "id": "hub-lennys",
+  "id": "gun-shop-west",
   "mapId": "looty-bay",
   "category": "vendor",
-  "subcategory": "hub",
-  "title": "Lenny's Motel (city access)",
+  "subcategory": "gun-shop",
+  "title": "Gun Shop: West",
   "coords": [
-   1370,
-   1177
+   1163,
+   2192
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Starting accommodation: tutorial, Black Market access, cash storage, Barter dealer, neutral hub.",
+  "notes": "Sunny Beach. Coastal Eagle west branch. Room Key Gun Shop West exists in the key database.",
   "confidence": "confirmed-location"
  },
  {
-  "id": "vendor-sales-center",
+  "id": "equipment-east",
   "mapId": "looty-bay",
   "category": "vendor",
-  "subcategory": "sell",
-  "title": "Sales Center (Dockside)",
+  "subcategory": "equipment",
+  "title": "Equipment Store: East",
   "coords": [
-   345,
-   935
+   3110,
+   2684
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Sell loot here. Settlement residents can offload goods; anyone can walk in.",
+  "notes": "Downtown. Ammunition and protection.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "equipment-west",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "equipment",
+  "title": "Equipment Store: West",
+  "coords": [
+   1191,
+   2080
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. Ammunition and protection.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "pharmacy-downtown",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "pharmacy",
+  "title": "Pharmacy \u00b7 Downtown",
+  "coords": [
+   3250,
+   1980
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Main pharmacy chain, downtown branch.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "pharmacy-sunny-beach",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "pharmacy",
+  "title": "Pharmacy \u00b7 Sunny Beach",
+  "coords": [
+   1301,
+   2144
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Safe Key Pharmacy Sunny Beach exists in the key database.",
   "confidence": "confirmed-location"
  },
  {
@@ -171,203 +494,254 @@
   "mapId": "looty-bay",
   "category": "heist",
   "subcategory": "atm",
-  "title": "ATM #1",
+  "title": "ATM #1 (Downtown)",
   "coords": [
-   1000,
-   520
+   3176,
+   1130
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
   "notes": "ATMs get restocked over time.",
-  "confidence": "approx"
+  "confidence": "confirmed-location"
  },
  {
   "id": "atm-2",
   "mapId": "looty-bay",
   "category": "heist",
   "subcategory": "atm",
-  "title": "ATM #2",
+  "title": "ATM #2 (Sunny Beach)",
   "coords": [
-   1250,
-   760
+   1184,
+   2925
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
   "notes": "ATMs get restocked over time.",
-  "confidence": "approx"
+  "confidence": "confirmed-location"
  },
  {
   "id": "atm-3",
   "mapId": "looty-bay",
   "category": "heist",
   "subcategory": "atm",
-  "title": "ATM #3",
+  "title": "ATM #3 (Sunny Beach)",
   "coords": [
-   1560,
-   540
+   683,
+   2376
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
   "notes": "ATMs get restocked over time.",
-  "confidence": "approx"
+  "confidence": "confirmed-location"
  },
  {
   "id": "atm-4",
   "mapId": "looty-bay",
   "category": "heist",
   "subcategory": "atm",
-  "title": "ATM #4",
+  "title": "ATM #4 (Sunny Beach)",
   "coords": [
-   700,
-   1060
+   1264,
+   2057
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
   "notes": "ATMs get restocked over time.",
-  "confidence": "approx"
+  "confidence": "confirmed-location"
  },
  {
-  "id": "parking-1",
+  "id": "atm-5",
   "mapId": "looty-bay",
-  "category": "vendor",
-  "subcategory": "parking",
-  "title": "Parking Terminal #1",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #5 (Sunny Beach)",
   "coords": [
-   950,
-   860
+   1472,
+   1361
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Free rental car when you have no active vehicle.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "parking-2",
+  "id": "atm-6",
   "mapId": "looty-bay",
-  "category": "vendor",
-  "subcategory": "parking",
-  "title": "Parking Terminal #2",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #6 (Sunny Beach)",
   "coords": [
-   1400,
-   460
+   1078,
+   1578
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Free rental car when you have no active vehicle.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "parking-3",
+  "id": "atm-7",
   "mapId": "looty-bay",
-  "category": "vendor",
-  "subcategory": "parking",
-  "title": "Parking Terminal #3",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #7 (Parkside)",
   "coords": [
-   1730,
-   930
+   2224,
+   1940
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Free rental car when you have no active vehicle.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "parking-4",
+  "id": "atm-8",
   "mapId": "looty-bay",
-  "category": "vendor",
-  "subcategory": "parking",
-  "title": "Parking Terminal #4",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #8 (Parkside)",
   "coords": [
-   380,
-   830
+   2145,
+   2612
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Free rental car when you have no active vehicle.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "camera-1",
+  "id": "atm-9",
   "mapId": "looty-bay",
-  "category": "loot",
-  "subcategory": "camera",
-  "title": "Security Camera #1",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #9 (Downtown)",
   "coords": [
-   1120,
-   550
+   2822,
+   1498
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Shoot cameras before a heist or the alarm can still go off.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "camera-2",
+  "id": "atm-10",
   "mapId": "looty-bay",
-  "category": "loot",
-  "subcategory": "camera",
-  "title": "Security Camera #2",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #10 (Downtown)",
   "coords": [
-   1350,
-   700
+   3675,
+   1506
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Shoot cameras before a heist or the alarm can still go off.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "camera-3",
+  "id": "atm-11",
   "mapId": "looty-bay",
-  "category": "loot",
-  "subcategory": "camera",
-  "title": "Security Camera #3",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #11 (Downtown)",
   "coords": [
-   1600,
-   760
+   3730,
+   2156
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Shoot cameras before a heist or the alarm can still go off.",
-  "confidence": "approx"
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "atm-12",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #12 (Downtown)",
+  "coords": [
+   3207,
+   1166
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "atm-13",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #13 (Downtown)",
+  "coords": [
+   3279,
+   2215
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "atm-14",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #14 (Downtown)",
+  "coords": [
+   3318,
+   2622
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "confirmed-location"
  },
  {
   "id": "exfil-west",
   "mapId": "looty-bay",
   "category": "vendor",
   "subcategory": "exfil",
-  "title": "West Exfil",
+  "title": "West Highway Exfil",
   "coords": [
-   96,
-   700
+   8,
+   2487
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "District exfil border.",
+  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
   "confidence": "approx"
  },
  {
@@ -375,33 +749,33 @@
   "mapId": "looty-bay",
   "category": "vendor",
   "subcategory": "exfil",
-  "title": "East Exfil",
+  "title": "East Bridge Exfil",
   "coords": [
-   2000,
-   700
+   4088,
+   1117
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "District exfil border.",
+  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
   "confidence": "approx"
  },
  {
-  "id": "exfil-north",
+  "id": "exfil-southeast",
   "mapId": "looty-bay",
   "category": "vendor",
   "subcategory": "exfil",
-  "title": "North Exfil",
+  "title": "East Highway Exfil (south)",
   "coords": [
-   760,
-   60
+   4088,
+   2587
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "District exfil border.",
+  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
   "confidence": "approx"
  },
  {
@@ -411,236 +785,185 @@
   "subcategory": "exfil",
   "title": "Pier Exfil",
   "coords": [
-   1100,
-   1300
+   1080,
+   3325
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "District exfil border.",
+  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
   "confidence": "approx"
- },
- {
-  "id": "fence-van-1",
-  "mapId": "looty-bay",
-  "category": "vendor",
-  "subcategory": "fence",
-  "title": "Fence Van (reported)",
-  "coords": [
-   620,
-   760
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Fence vans move; sell stolen goods for cash. Position reported by the community, verify in game.",
-  "confidence": "reported"
- },
- {
-  "id": "loot-jewelry-1",
-  "mapId": "looty-bay",
-  "category": "loot",
-  "subcategory": "jewelry",
-  "title": "Jewelry Shop (reported)",
-  "coords": [
-   1290,
-   610
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Jewelry shops are named heist targets in dev posts; exact stock varies.",
-  "confidence": "reported"
- },
- {
-  "id": "hidden-room-1",
-  "mapId": "looty-bay",
-  "category": "heist",
-  "subcategory": "hidden",
-  "title": "Hidden Room (reported)",
-  "coords": [
-   550,
-   420
-  ],
-  "requiredTool": "Mini Drill",
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Rooms behind purple-or-better room keys need the Mini Drill for their safes.",
-  "confidence": "reported"
  },
  {
   "id": "district-highlands",
   "mapId": "desert",
   "category": "territory",
   "subcategory": "district",
-  "title": "Highlands District",
+  "title": "Highlands District (L3)",
   "coords": [
-   1024,
-   700
+   1347,
+   1193
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Central district. The clan holding Highlands provides the Shadow Governor, who taxes all other clans.",
-  "confidence": "approx"
- },
- {
-  "id": "district-rustvale",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Rustvale District",
-  "coords": [
-   1283,
-   779
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
- },
- {
-  "id": "district-fairfield",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Fairfield District",
-  "coords": [
-   1024,
-   907
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
- },
- {
-  "id": "district-dustbowl",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Dustbowl District",
-  "coords": [
-   764,
-   987
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
- },
- {
-  "id": "district-redstone",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Redstone District",
-  "coords": [
-   764,
-   779
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
- },
- {
-  "id": "district-loneford",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Loneford District",
-  "coords": [
-   1024,
-   492
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
- },
- {
-  "id": "district-cascadas",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Cascadas District",
-  "coords": [
-   1283,
-   571
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
- },
- {
-  "id": "district-fallrock",
-  "mapId": "desert",
-  "category": "territory",
-  "subcategory": "district",
-  "title": "Fallrock District",
-  "coords": [
-   1542,
-   492
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
+  "notes": "Level 3 district. Central district: the clan holding Highlands provides the Shadow Governor, who taxes all other clans.",
+  "confidence": "confirmed-location"
  },
  {
   "id": "district-rivertown",
   "mapId": "desert",
   "category": "territory",
   "subcategory": "district",
-  "title": "Rivertown District",
+  "title": "Rivertown District (L2)",
   "coords": [
-   505,
-   907
+   1347,
+   834
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
+  "notes": "Level 2 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-fallrock",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Fallrock District (L2)",
+  "coords": [
+   1057,
+   1193
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 2 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
  },
  {
   "id": "district-el-peso",
   "mapId": "desert",
   "category": "territory",
   "subcategory": "district",
-  "title": "El Peso District",
+  "title": "El Peso District (L2)",
   "coords": [
-   1283,
-   987
+   1555,
+   1337
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
-  "confidence": "approx"
+  "notes": "Level 2 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-dustbowl",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Dustbowl District (L1)",
+  "coords": [
+   1140,
+   546
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-redstone",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Redstone District (L1)",
+  "coords": [
+   1679,
+   762
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-fairfield",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Fairfield District (L1)",
+  "coords": [
+   808,
+   906
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-rustvale",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Rustvale District (L1)",
+  "coords": [
+   849,
+   1337
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-loneford",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Loneford District (L1)",
+  "coords": [
+   1845,
+   1049
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "district-cascadas",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Cascadas District (L1)",
+  "coords": [
+   1741,
+   1517
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "confirmed-location"
  },
  {
   "id": "city-looty-bay",
@@ -649,25 +972,25 @@
   "subcategory": "city",
   "title": "Looty Bay (city)",
   "coords": [
-   210,
-   1385
+   2241,
+   1408
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "The city for heists, deals, armored raids and murders.",
-  "confidence": "confirmed-location"
+  "notes": "The city for heists, deals, armored raids and murders. Position read from the map image.",
+  "confidence": "approx"
  },
  {
   "id": "motel-lenny",
   "mapId": "motel",
   "category": "vendor",
   "subcategory": "npc",
-  "title": "Lenny",
+  "title": "Lenny (Trader at the counter)",
   "coords": [
-   270,
-   230
+   971,
+   483
   ],
   "requiredTool": null,
   "respawnSec": null,
@@ -677,31 +1000,14 @@
   "confidence": "confirmed-location"
  },
  {
-  "id": "motel-blackmarket",
-  "mapId": "motel",
-  "category": "vendor",
-  "subcategory": "blackmarket",
-  "title": "Black Market",
-  "coords": [
-   270,
-   530
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Buy unlocked weapons and gear.",
-  "confidence": "confirmed-location"
- },
- {
   "id": "motel-barter",
   "mapId": "motel",
   "category": "vendor",
   "subcategory": "barter",
-  "title": "Barter Dealer",
+  "title": "Secret Door (Barter Dealer)",
   "coords": [
-   620,
-   615
+   1379,
+   711
   ],
   "requiredTool": null,
   "respawnSec": null,
@@ -711,20 +1017,20 @@
   "confidence": "confirmed-location"
  },
  {
-  "id": "motel-storage",
+  "id": "motel-entrance",
   "mapId": "motel",
   "category": "vendor",
-  "subcategory": "storage",
-  "title": "Cash Storage",
+  "subcategory": "exfil",
+  "title": "Main Entrance",
   "coords": [
-   620,
-   445
+   1042,
+   920
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Neutral cash storage.",
+  "notes": "Motel main entrance.",
   "confidence": "confirmed-location"
  },
  {

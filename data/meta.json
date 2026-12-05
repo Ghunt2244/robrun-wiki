@@ -12,6 +12,8 @@
  },
  "sources": [
   "hub.robrun.de wiki (evidence-labelled, verified in game 0.7.0.4005)",
-  "Steam news feed for ROB RUN (app 4262460)"
+  "Steam news feed for ROB RUN (app 4262460)",
+  "robrun.info atlas (map geometry + POI positions datamined from game files, build 27059819)",
+  "robruncalc.com (in-game map corroboration)"
  ]
 }
