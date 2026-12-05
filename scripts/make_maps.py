@@ -32,17 +32,40 @@ def svg_wrap(w, h, body, name):
     return s
 
 markers = []
+BUILDINGS = {}        # mapId -> {w, h, buildings:[{x,y,w,h,t,fill,stroke,kind,name}]}
+REMOVE_FLAT = []      # svg fragments excluded from the -flat.svg ground variant
 
 def mark(id, mapId, category, sub, title, x, y, tool=None, respawn=None, loot=None, notes=None, confidence="approx"):
     markers.append({"id": id, "mapId": mapId, "category": category, "subcategory": sub, "title": title,
                     "coords": [x, y], "requiredTool": tool, "respawnSec": respawn,
                     "lootTable": loot or [], "imageUrl": None, "notes": notes, "confidence": confidence})
 
-def block(x, y, w, h, fill=SURF, stroke=EDGE, sw=2):
-    return f"<rect x='{x}' y='{y}' width='{w}' height='{h}' fill='{fill}' stroke='{stroke}' stroke-width='{sw}'/>"
+def block(x, y, w, h, fill=SURF, stroke=EDGE, sw=2, ext=0, kind="bldg", name=None, label_frag=None):
+    r = f"<rect x='{x}' y='{y}' width='{w}' height='{h}' fill='{fill}' stroke='{stroke}' stroke-width='{sw}'/>"
+    if ext:
+        BUILDINGS[_cur]["buildings"].append({"x": x, "y": y, "w": w, "h": h, "t": ext,
+                                             "fill": fill, "stroke": stroke, "kind": kind, "name": name})
+        REMOVE_FLAT.append(r)
+        if label_frag:
+            REMOVE_FLAT.append(label_frag)
+    return r
+
+def flat_body(b, name):
+    s = "".join(b)
+    for frag in REMOVE_FLAT:
+        s = s.replace(frag, "", 1)
+    return s
+
+def begin(map_id):
+    global _cur, REMOVE_FLAT
+    _cur = map_id
+    BUILDINGS[map_id] = {"w": None, "h": None, "buildings": []}
+    REMOVE_FLAT = []
 
 # ================= LOOTY BAY (2048x1536) =================
 W, H = 2048, 1536
+begin("looty-bay")
+BUILDINGS[_cur]["w"], BUILDINGS[_cur]["h"] = W, H
 b = []
 # water (south coast)
 b.append(f"<path d='M0,1240 C400,1180 800,1260 1200,1220 C1600,1180 1900,1240 2048,1210 L2048,1536 L0,1536 Z' fill='{WATER}' stroke='#1E3A4C' stroke-width='2'/>")
@@ -75,31 +98,37 @@ for bx in range(890, 1420, 130):
     for by in range(430, 920, 130):
         if random.random() < 0.8:
             bw, bh = random.choice([46, 60, 74]), random.choice([46, 60, 74])
-            b.append(block(bx + random.randint(0, 12), by + random.randint(0, 12), bw, bh))
+            b.append(block(bx + random.randint(0, 12), by + random.randint(0, 12), bw, bh, ext=max(16, int(max(bw, bh) * 0.45))))
 # palm side villas
 for bx in range(1520, 1930, 105):
     for by in range(440, 950, 130):
         if random.random() < 0.65:
-            b.append(block(bx + random.randint(0, 16), by + random.randint(0, 20), 52, 52, "#17201C", "#2A3A34"))
+            b.append(block(bx + random.randint(0, 16), by + random.randint(0, 20), 52, 52, "#17201C", "#2A3A34", ext=24))
 # hills houses
 for i in range(14):
     hx, hy = random.randint(220, 700), random.randint(200, 600)
-    b.append(block(hx, hy, random.choice([40, 54]), random.choice([40, 54]), "#1C1826", "#33294A"))
+    hw, hh = random.choice([40, 54]), random.choice([40, 54])
+    b.append(block(hx, hy, hw, hh, "#1C1826", "#33294A", ext=22))
 # sunny beach row
 for bx in range(650, 1420, 95):
-    b.append(block(bx, random.randint(1030, 1080), 44, 44, "#201F16", "#3F3E24"))
+    b.append(block(bx, random.randint(1030, 1080), 44, 44, "#201F16", "#3F3E24", ext=18))
 # dockside warehouses
 for bx in range(170, 580, 110):
     for by in range(790, 1120, 115):
         if random.random() < 0.8:
-            b.append(block(bx, by, 84, 70, "#161C22", "#2A3644"))
+            b.append(block(bx, by, 84, 70, "#161C22", "#2A3644", ext=32))
 # pier
 b.append(f"<rect x='980' y='1220' width='60' height='150' fill='{SURF}' stroke='{EDGE}' stroke-width='2'/>")
 
 # ---- landmarks (marker coords must match) ----
 def landmark(x, y, w, h, name, color=AMBER):
-    b.append(f"<rect x='{x}' y='{y}' width='{w}' height='{h}' fill='#241D10' stroke='{color}' stroke-width='3'/>")
-    b.append(label(x + w/2, y - 10, name, 16, color))
+    r = f"<rect x='{x}' y='{y}' width='{w}' height='{h}' fill='#241D10' stroke='{color}' stroke-width='3'/>"
+    lab = label(x + w/2, y - 10, name, 16, color)
+    b.append(r)
+    b.append(lab)
+    REMOVE_FLAT.extend([r, lab])
+    BUILDINGS[_cur]["buildings"].append({"x": x, "y": y, "w": w, "h": h, "t": 46,
+                                         "fill": "#241D10", "stroke": color, "kind": "landmark", "name": name})
 
 landmark(1090, 640, 90, 90, "LOOTY BAY BANK")
 mark("heist-bank", "looty-bay", "heist", "bank", "Looty Bay Bank", 1135, 685,
@@ -154,8 +183,11 @@ mark("hidden-room-1", "looty-bay", "heist", "hidden", "Hidden Room (reported)", 
 
 svg = svg_wrap(W, H, "".join(b), "LOOTY BAY")
 open(f"{OUT_SVG}/looty-bay.svg", "w").write(svg)
+open(f"{OUT_SVG}/looty-bay-flat.svg", "w").write(svg_wrap(W, H, flat_body(b, "LOOTY BAY"), "LOOTY BAY"))
 
 # ================= DESERT GLOBAL MAP (2048x1536) =================
+begin("desert")
+BUILDINGS[_cur]["w"], BUILDINGS[_cur]["h"] = W, H
 b = []
 cx, cy, R = 1024, 700, 88
 import math
@@ -194,43 +226,57 @@ mark("city-looty-bay", "desert", "territory", "city", "Looty Bay (city)", 210, 1
      notes="The city for heists, deals, armored raids and murders.", confidence="confirmed-location")
 b.append(label(1024, 120, "GLOBAL DESERT MAP — HEX SURVEY (DISTRICTS NOT TO SCALE)", 18, "#5A6A88"))
 open(f"{OUT_SVG}/desert.svg", "w").write(svg_wrap(W, H, "".join(b), "DESERT"))
+open(f"{OUT_SVG}/desert-flat.svg", "w").write(svg_wrap(W, H, "".join(b), "DESERT"))
 
 # ================= LENNY'S MOTEL (1200x800) =================
+begin("motel")
+BUILDINGS[_cur]["w"], BUILDINGS[_cur]["h"] = 1200, 800
 b = []
 b.append(block(80, 80, 1040, 640, "#12161C", EDGE, 3))
 rooms = [("LOBBY & LENNY", 120, 130, 300, 200), ("BLACK MARKET", 120, 380, 300, 300),
          ("YOUR ROOM", 470, 130, 300, 200), ("CASH STORAGE", 470, 380, 300, 130),
          ("BARTER DEALER", 470, 550, 300, 130), ("MOTEL COURT", 820, 130, 260, 550)]
 for name, x, y, w, h in rooms:
-    b.append(block(x, y, w, h, SURF, EDGE))
-    b.append(label(x + w/2, y + h/2, name, 16, "#8A9AB8"))
+    lab = label(x + w/2, y + h/2, name, 16, "#8A9AB8")
+    b.append(block(x, y, w, h, SURF, EDGE, ext=18, kind="room", name=name, label_frag=lab))
+    b.append(lab)
 mark("motel-lenny", "motel", "vendor", "npc", "Lenny", 270, 230, notes="Tutorial, shipments and unlock tree.", confidence="confirmed-location")
 mark("motel-blackmarket", "motel", "vendor", "blackmarket", "Black Market", 270, 530, notes="Buy unlocked weapons and gear.", confidence="confirmed-location")
 mark("motel-barter", "motel", "vendor", "barter", "Barter Dealer", 620, 615, notes="Trade finds for tools — e.g. Glass Cutter for 3 full Code Tablets; armory ID Card for Evidence.", confidence="confirmed-location")
 mark("motel-storage", "motel", "vendor", "storage", "Cash Storage", 620, 445, notes="Neutral cash storage.", confidence="confirmed-location")
 open(f"{OUT_SVG}/motel.svg", "w").write(svg_wrap(1200, 800, "".join(b), "LENNY'S MOTEL"))
+open(f"{OUT_SVG}/motel-flat.svg", "w").write(svg_wrap(1200, 800, flat_body(b, "LENNY'S MOTEL"), "LENNY'S MOTEL"))
 
 # ================= SALES CENTER / HANGAR (1200x800) =================
+begin("sales-center")
+BUILDINGS[_cur]["w"], BUILDINGS[_cur]["h"] = 1200, 800
 b = []
 b.append(block(80, 80, 1040, 640, "#12161C", EDGE, 3))
 for name, x, y, w, h in [("SELL COUNTER", 140, 140, 340, 220), ("TRADE LAPTOP", 140, 420, 340, 220),
                           ("HANGAR BAY", 540, 140, 520, 500)]:
-    b.append(block(x, y, w, h, SURF, EDGE)); b.append(label(x + w/2, y + h/2, name, 16, "#8A9AB8"))
+    lab = label(x + w/2, y + h/2, name, 16, "#8A9AB8")
+    b.append(block(x, y, w, h, SURF, EDGE, ext=18, kind="room", name=name, label_frag=lab)); b.append(lab)
 mark("sc-sell", "sales-center", "vendor", "sell", "Sell Counter", 310, 250, notes="Only tenants of the district can sell at its Sales Center; sale bonus scales with district level.", confidence="confirmed-location")
 mark("sc-laptop", "sales-center", "vendor", "trade-laptop", "Trade Laptop", 310, 530, notes="Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.", confidence="confirmed-location")
 mark("sc-hangar", "sales-center", "loot", "vehicle", "Hangar Bay", 800, 390, notes="Better cars need a higher-level district.", confidence="approx")
 open(f"{OUT_SVG}/sales-center.svg", "w").write(svg_wrap(1200, 800, "".join(b), "SALES CENTER"))
+open(f"{OUT_SVG}/sales-center-flat.svg", "w").write(svg_wrap(1200, 800, flat_body(b, "SALES CENTER"), "SALES CENTER"))
 
 # ================= PRISON (1200x800) =================
+begin("prison")
+BUILDINGS[_cur]["w"], BUILDINGS[_cur]["h"] = 1200, 800
 b = []
 b.append(block(80, 80, 1040, 640, "#12161C", EDGE, 3))
 for name, x, y, w, h in [("CELL BLOCK A", 120, 130, 280, 240), ("CELL BLOCK B", 120, 420, 280, 240),
                           ("YARD", 460, 130, 300, 530), ("ARMORY", 820, 130, 240, 240), ("GATE HOUSE", 820, 420, 240, 240)]:
-    b.append(block(x, y, w, h, SURF, EDGE)); b.append(label(x + w/2, y + h/2, name, 16, "#8A9AB8"))
+    lab = label(x + w/2, y + h/2, name, 16, "#8A9AB8")
+    b.append(block(x, y, w, h, SURF, EDGE, ext=18, kind="room", name=name, label_frag=lab)); b.append(lab)
 mark("prison-start", "prison", "loot", "start", "Tutorial Start (your cell)", 260, 250, notes="Prison escape is the tutorial and the first step of the beginner route.", confidence="confirmed-location")
 mark("prison-armory", "prison", "heist", "armory", "Prison Armory", 940, 250, tool="Armory ID Card (Barter: Evidence)", notes="Police armories are listed heist targets; the armory ID Card trades for Evidence at the Barter.", confidence="reported")
 mark("prison-exit", "prison", "vendor", "exfil", "Gate House Exit", 940, 540, notes="Escape route.", confidence="approx")
 open(f"{OUT_SVG}/prison.svg", "w").write(svg_wrap(1200, 800, "".join(b), "PRISON"))
+open(f"{OUT_SVG}/prison-flat.svg", "w").write(svg_wrap(1200, 800, flat_body(b, "PRISON"), "PRISON"))
 
 json.dump(markers, open(f"{OUT_DATA}/markers.json", "w"), indent=1)
-print(f"maps written, {len(markers)} markers")
+json.dump(BUILDINGS, open(f"{OUT_DATA}/buildings.json", "w"))
+print(f"maps written, {len(markers)} markers, {sum(len(v['buildings']) for v in BUILDINGS.values())} extruded buildings")

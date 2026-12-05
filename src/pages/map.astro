@@ -19,10 +19,22 @@ const base = import.meta.env.BASE_URL;
     ))}
     <span class="flex-1"></span>
     <button id="heat-toggle" class="shrink-0 px-3 py-1.5 rounded-md text-xs font-mono text-gray-400 hover:text-gray-200 border border-edge">HEATMAP</button>
+    <button id="view-toggle" class="shrink-0 px-3 py-1.5 rounded-md text-xs font-mono text-amber hover:text-amber border border-amber/40">2D / 2.5D</button>
   </div>
 
   <div class="relative flex-1">
     <div id="map" class="absolute inset-0" style="background:#0F1115;"></div>
+
+    <!-- 2.5D isometric survey view -->
+    <div id="iso-view" class="absolute inset-0 hidden" style="background:#0F1115;perspective:1600px;overflow:hidden;touch-action:none;">
+      <div id="iso-cam"><div id="iso-stage"></div></div>
+      <div class="absolute right-3 top-3 z-[600] flex flex-col gap-1">
+        <button id="iso-zoom-in" class="card w-8 h-8 text-gray-300 hover:text-amber font-mono">+</button>
+        <button id="iso-zoom-out" class="card w-8 h-8 text-gray-300 hover:text-amber font-mono">−</button>
+        <button id="iso-reset" class="card px-1.5 h-8 text-[10px] text-gray-400 hover:text-amber font-mono">RESET</button>
+      </div>
+      <div class="absolute left-1/2 -translate-x-1/2 bottom-14 card px-3 py-1.5 text-[11px] font-mono text-gray-500">2.5D SURVEY — drag to pan · scroll to zoom · click a pin</div>
+    </div>
 
     <!-- left drawer -->
     <div id="drawer" class="absolute left-3 top-3 bottom-16 w-72 card z-[500] flex flex-col transition-transform">
@@ -83,7 +95,22 @@ const base = import.meta.env.BASE_URL;
   </div>
 </div>
 
+<style is:global>
+  #iso-cam { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+  #iso-stage { position: absolute; transform-style: preserve-3d; background-color: #0F1115; background-size: 100% 100%; box-shadow: 0 0 140px rgba(0,0,0,.85); }
+  .iso-b { position: absolute; transform-style: preserve-3d; pointer-events: none; }
+  .iso-face { position: absolute; box-sizing: border-box; }
+  .iso-blabel { position: absolute; font: 600 13px ui-monospace, monospace; letter-spacing: 1px; text-shadow: 0 2px 8px #000; white-space: nowrap; pointer-events: none; }
+  .iso-pin { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+  .iso-stem { position: absolute; left: -1px; top: -32px; width: 2px; height: 32px; transform-origin: 50% 100%; transform: rotateX(-90deg); opacity: .85; }
+  .iso-dot { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; box-shadow: 0 0 14px rgba(0,0,0,.7); }
+  .iso-ring { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; opacity: .35; animation: iso-pulse 2.4s ease-out infinite; }
+  @keyframes iso-pulse { 0% { transform: scale(.55); opacity: .5; } 70% { transform: scale(1.7); opacity: 0; } 100% { opacity: 0; } }
+  .iso-tip { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: #181B22; border: 1px solid #262A34; color: #E5E7EB; font: 11px ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .iso-dot:hover .iso-tip { opacity: 1; }
+</style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script type="module" src={`${base}/js/iso.js`}></script>
 <script type="module" src={`${base}/js/map.js`}></script>
 </Base>
