@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Maps + markers for the ROB RUN Field Manual.
 
-City, desert and motel maps use REAL game geometry (robrun.info atlas, rendered
-from original Unity scene data; corroborated by robruncalc.com's in-game map).
-Marker positions for named buildings, ATMs and desert districts come from that
-datamined atlas. Sales Center and Prison have no public real layout, so they
-stay hand-drawn blueprints labelled as approximations."""
+All five maps use REAL game data. City, desert and motel: robrun.info atlas
+(original Unity scene geometry, datamined positions). Prison and Sales Center:
+real in-game map stills with named pins via robrunwiki.net's interactive map,
+whose city pins also supply parking terminals, fence vans and cargo exchanges
+(calibrated onto the datamined city geometry, mean error ~24px on 4096px).
+City exits confirmed against unofficialrobrun.com: only 2 bridge exits exist."""
 import json, os
 
 OUT_SVG = os.path.expanduser("~/robrun-wiki/public/maps")
@@ -85,11 +86,59 @@ for i, (x, y, region) in enumerate(ATMS):
     mark(f"atm-{i+1}", "looty-bay", "heist", "atm", f"ATM #{i+1} ({region})", x, y,
          notes="ATMs get restocked over time.", confidence="confirmed-location")
 
-# Map-edge exits, read from the real map geometry (trigger zones themselves unverified)
-for id, t, x, y in [("exfil-west", "West Highway Exfil", 8, 2487), ("exfil-east", "East Bridge Exfil", 4088, 1117),
-                    ("exfil-southeast", "East Highway Exfil (south)", 4088, 2587), ("exfil-pier", "Pier Exfil", 1080, 3325)]:
-    mark(id, "looty-bay", "vendor", "exfil", t, x, y,
-         notes="Road/water exit visible on the map; exact exfil trigger zone unverified.", confidence="approx")
+# The city has exactly TWO exits (unofficialrobrun.com exit list; robrun.space + robrun-game.com guides):
+# the west bridge out of Sunny Beach and the east bridge out of Downtown. Both verified against the
+# real map geometry (only two road crossings over water match "240m from Strip Club" / "240m from Gun Shop: East").
+EXIT_NOTE = ("One of only 2 city exits. Cross the bridge exit zone to leave Looty Bay and end Criminal status; "
+             "the visit timer ('Leave the city before the feds arrive') costs a Criminal their carried gear at zero. "
+             "Police can temporarily roadblock bridges.")
+mark("exit-sunny-beach", "looty-bay", "vendor", "exfil", "Exit · Sunny Beach (west bridge)", 220, 2490,
+     notes=EXIT_NOTE, confidence="confirmed-location")
+mark("exit-downtown", "looty-bay", "vendor", "exfil", "Exit · Downtown (east bridge)", 3990, 2455,
+     notes=EXIT_NOTE, confidence="confirmed-location")
+
+# ---- services & logistics: parking terminals, fence vans, cargo exchanges, hospital ----
+# Positions from robrunwiki.net's pin set, calibrated onto the datamined geometry (X=3.1159x+9.1, Y=3.092y+161.3).
+mark("hospital", "looty-bay", "vendor", "hospital", "Hospital", 2234, 2270,
+     notes="Parkside. The city hospital.", confidence="confirmed-location")
+FENCES = [("fence-loraine-hills", "Fence Van · Loraine Hills beach", 1813, 857),
+          ("fence-dt-underpass", "Fence Van · Downtown underpass", 3324, 1571),
+          ("fence-dt-south", "Fence Van · south Downtown", 3144, 2375),
+          ("fence-sb-pier", "Fence Van · Sunny Beach pier", 1249, 2848)]
+for fid, t, x, y in FENCES:
+    mark(fid, "looty-bay", "vendor", "fence", t, x, y,
+         notes="Mobile fence: buys stolen goods in the field. Vans can move between wipes.",
+         confidence="confirmed-location")
+CARGO = [("cargo-liquor-sb", "Cargo Exchange · Sunny Beach", 969, 2125),
+         ("cargo-sb-pier", "Cargo Exchange · Sunny Beach pier", 1240, 2854),
+         ("cargo-lh-beach", "Cargo Exchange · Loraine Hills beach", 1819, 854),
+         ("cargo-dt-south", "Cargo Exchange · south Downtown", 3147, 2372),
+         ("cargo-dt-underpass", "Cargo Exchange · Downtown underpass", 3312, 1565),
+         ("cargo-downtown", "Cargo Exchange · Downtown", 3468, 1782)]
+for cid, t, x, y in CARGO:
+    mark(cid, "looty-bay", "vendor", "cargo", t, x, y,
+         notes="Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+         confidence="confirmed-location")
+PARKING = [("parking-strip-club", "Strip Club", 679, 2233), ("parking-sb-1", "Sunny Beach 1", 744, 1522),
+           ("parking-liquor-sb-1", "Liquor Store: Sunny Beach 1", 959, 1973),
+           ("parking-liquor-sb-2", "Liquor Store: Sunny Beach 2", 1040, 2131),
+           ("parking-sb-pier", "Fence Van: Sunny Beach pier", 1277, 2787),
+           ("parking-hotel-sb", "Hotel: south Sunny Beach (east)", 1308, 2422),
+           ("parking-sb-2", "Sunny Beach 2", 1458, 1380),
+           ("parking-lh-house-ne", "Loraine Hills house (north-east)", 1536, 702),
+           ("parking-police-1", "Police Station 1", 1773, 2224), ("parking-parkside-1", "Parkside 1", 1801, 1754),
+           ("parking-parkside-2", "Parkside 2", 1913, 1899), ("parking-police-2", "Police Station 2", 1953, 2375),
+           ("parking-gallery", "Art Gallery", 2087, 2607), ("parking-hospital", "Hospital", 2181, 2412),
+           ("parking-gas", "Gas Station", 2907, 2054), ("parking-downtown", "Downtown", 2913, 1129),
+           ("parking-jewelry-dt", "Jewelry Store: Downtown", 3122, 2180),
+           ("parking-equipment-dt", "Equipment Store: Downtown", 3259, 2693),
+           ("parking-dt-underpass", "Fence Van: Downtown underpass", 3399, 1763),
+           ("parking-liquor-ne-dt", "Liquor Store: north-east Downtown", 3642, 1525),
+           ("parking-liquor-dt", "Liquor Store: Downtown", 3732, 2029)]
+for pid, near, x, y in PARKING:
+    mark(pid, "looty-bay", "vendor", "parking", f"Parking Terminal · {near}", x, y,
+         notes="Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+         confidence="confirmed-location")
 
 # ================= GLOBAL DESERT (real map, 2694x1984) =================
 # District positions from the game's district-select scene (space-realm), via robrun.info.
@@ -104,15 +153,22 @@ DISTRICTS = [  # id, name, level, px, py  (levels datamined; names per hub.robru
     ("loneford", "Loneford", 1, 1845, 1049), ("cascadas", "Cascadas", 1, 1741, 1517),
 ]
 for did, name, lvl, x, y in DISTRICTS:
-    note = f"Level {lvl} district."
+    note = f"Level {lvl} district. This district has its own Sales Center; only its plot tenants can sell there."
     if did == "highlands":
         note += " Central district: the clan holding Highlands provides the Shadow Governor, who taxes all other clans."
     else:
         note += " Plot costs and tax rates unverified — check in game."
     mark(f"district-{did}", "desert", "territory", "district", f"{name} District (L{lvl})", x, y,
          notes=note, confidence="confirmed-location")
-mark("city-looty-bay", "desert", "territory", "city", "Looty Bay (city)", 2241, 1408,
-     notes="The city for heists, deals, armored raids and murders. Position read from the map image.", confidence="approx")
+# Real realm positions from the robrun.info atlas (same 2694x1984 space)
+mark("city-looty-bay", "desert", "territory", "city", "Looty Bay (city)", 2260, 1492,
+     notes="The city for heists, deals, armored raids and murders. East coast, two bridge exits.", confidence="confirmed-location")
+mark("place-prison", "desert", "territory", "prison", "Prison", 403, 792,
+     notes="Northwest desert. Surrender to Feds and weekly-wipe sentencing send you here; the prison escape is the tutorial.",
+     confidence="confirmed-location")
+mark("place-motel", "desert", "territory", "motel", "Lenny's Motel (hub)", 590, 1259,
+     notes="Your hub: Lenny's shop, shipments, unlock tree and the Barter dealer's secret door.",
+     confidence="confirmed-location")
 
 # ================= LENNY'S MOTEL (real floor plan, 2048x1205) =================
 MW, MH = 2048, 1205
@@ -124,7 +180,7 @@ mark("motel-barter", "motel", "vendor", "barter", "Secret Door (Barter Dealer)",
 mark("motel-entrance", "motel", "vendor", "exfil", "Main Entrance", 1042, 920,
      notes="Motel main entrance.", confidence="confirmed-location")
 
-# ================= Blueprint maps (no public real layout — hand-drawn) =================
+# ================= Interior maps (real stills via robrunwiki.net) =================
 def grid(w, h, step=64):
     lines = []
     for x in range(0, w + 1, step):
@@ -167,36 +223,56 @@ def begin(map_id, w, h, img):
     BUILDINGS[map_id] = {"w": w, "h": h, "img": img, "buildings": []}
     REMOVE_FLAT = []
 
-# ---- SALES CENTER / HANGAR (1200x800, hand-drawn) ----
-begin("sales-center", 1200, 800, "maps/sales-center-flat.svg")
-b = []
-b.append(block(80, 80, 1040, 640, "#12161C", EDGE, 3))
-for name, x, y, w, h in [("SELL COUNTER", 140, 140, 340, 220), ("TRADE LAPTOP", 140, 420, 340, 220),
-                          ("HANGAR BAY", 540, 140, 520, 500)]:
-    lab = label(x + w/2, y + h/2, name, 16, "#8A9AB8")
-    b.append(block(x, y, w, h, SURF, EDGE, ext=18, kind="room", name=name, label_frag=lab)); b.append(lab)
-mark("sc-sell", "sales-center", "vendor", "sell", "Sell Counter", 310, 250, notes="Only tenants of the district can sell at its Sales Center; sale bonus scales with district level.", confidence="confirmed-location")
-mark("sc-laptop", "sales-center", "vendor", "trade-laptop", "Trade Laptop", 310, 530, notes="Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.", confidence="confirmed-location")
-mark("sc-hangar", "sales-center", "loot", "vehicle", "Hangar Bay", 800, 390, notes="Better cars need a higher-level district.", confidence="approx")
-open(f"{OUT_SVG}/sales-center.svg", "w").write(svg_wrap(1200, 800, "".join(b), "SALES CENTER"))
-open(f"{OUT_SVG}/sales-center-flat.svg", "w").write(svg_wrap(1200, 800, flat_body(b), "SALES CENTER"))
+# ---- SALES CENTER (real still, 1000x1000, pins via robrunwiki.net) ----
+# The Sales Center is a desert airstrip/hangar compound; each district has one.
+begin("sales-center", 1000, 1000, "maps/sales-center.webp")
+mark("sc-buyer", "sales-center", "vendor", "sell", "Buyer", 544, 518,
+     notes="Sells your stolen goods. Only tenants of the district can sell at its Sales Center; sale bonus scales with district level. "
+           "Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.",
+     confidence="confirmed-location")
+mark("sc-cargo", "sales-center", "vendor", "cargo", "Cargo Exchange", 547, 518,
+     notes="Exchange point for Valuable Cargo.", confidence="confirmed-location")
+mark("sc-middle-man", "sales-center", "vendor", "npc", "Middle Man", 550, 538,
+     notes="Sales Center NPC.", confidence="confirmed-location")
+mark("sc-informant", "sales-center", "vendor", "npc", "Informant", 518, 483,
+     notes="Sells intel.", confidence="confirmed-location")
+mark("sc-utility", "sales-center", "loot", "poi", "Utility Room", 572, 500, confidence="confirmed-location")
+mark("sc-radio", "sales-center", "loot", "poi", "Radio", 512, 556,
+     notes="Radio intel point.", confidence="confirmed-location")
+mark("sc-heli", "sales-center", "loot", "spawn", "Helicopter Spawn", 579, 490,
+     notes="Helicopters spawn on the airstrip apron.", confidence="confirmed-location")
+for i, (x, y) in enumerate([(908, 469), (354, 117), (530, 513), (193, 925)]):
+    mark(f"sc-vehicle-{i+1}", "sales-center", "loot", "spawn", f"Vehicle Spawn #{i+1}", x, y,
+         notes="Better cars need a higher-level district.", confidence="confirmed-location")
+for i, (x, y) in enumerate([(489, 504), (587, 517)]):
+    mark(f"sc-trash-{i+1}", "sales-center", "loot", "trash", f"Trash Bin #{i+1}", x, y,
+         notes="Searchable.", confidence="confirmed-location")
+for i, (x, y) in enumerate([(470, 337), (780, 766)]):
+    mark(f"sc-treasure-{i+1}", "sales-center", "loot", "treasure", f"Treasure #{i+1}", x, y,
+         notes="Treasure spot on the compound.", confidence="confirmed-location")
+for i, (x, y) in enumerate([(545, 460), (535, 539), (571, 517), (538, 527), (528, 470), (583, 518)]):
+    mark(f"sc-door-{i+1}", "sales-center", "loot", "door", f"Door #{i+1}", x, y,
+         notes="Door on the main building; some doors are locked.", confidence="confirmed-location")
 
-# ---- PRISON (1200x800, hand-drawn) ----
-begin("prison", 1200, 800, "maps/prison-flat.svg")
-b = []
-b.append(block(80, 80, 1040, 640, "#12161C", EDGE, 3))
-for name, x, y, w, h in [("CELL BLOCK A", 120, 130, 280, 240), ("CELL BLOCK B", 120, 420, 280, 240),
-                          ("YARD", 460, 130, 300, 530), ("ARMORY", 820, 130, 240, 240), ("GATE HOUSE", 820, 420, 240, 240)]:
-    lab = label(x + w/2, y + h/2, name, 16, "#8A9AB8")
-    b.append(block(x, y, w, h, SURF, EDGE, ext=18, kind="room", name=name, label_frag=lab)); b.append(lab)
-mark("prison-start", "prison", "loot", "start", "Tutorial Start (your cell)", 260, 250, notes="Prison escape is the tutorial and the first step of the beginner route.", confidence="confirmed-location")
-mark("prison-armory", "prison", "heist", "armory", "Prison Armory", 940, 250, tool="Armory ID Card (Barter: Evidence)", notes="Police armories are listed heist targets; the armory ID Card trades for Evidence at the Barter.", confidence="reported")
-mark("prison-exit", "prison", "vendor", "exfil", "Gate House Exit", 940, 540, notes="Escape route.", confidence="approx")
-open(f"{OUT_SVG}/prison.svg", "w").write(svg_wrap(1200, 800, "".join(b), "PRISON"))
-open(f"{OUT_SVG}/prison-flat.svg", "w").write(svg_wrap(1200, 800, flat_body(b), "PRISON"))
+# ---- PRISON (real still, 900x700, pins via robrunwiki.net) ----
+begin("prison", 900, 700, "maps/prison.webp")
+mark("prison-tattoo", "prison", "vendor", "npc", "Tattoo Artist", 542, 355,
+     notes="Prison NPC.", confidence="confirmed-location")
+mark("prison-taskboard", "prison", "vendor", "service", "Task Board", 548, 165,
+     notes="Prison jobs board.", confidence="confirmed-location")
+mark("prison-phone", "prison", "vendor", "service", "Phone", 365, 140, confidence="confirmed-location")
+mark("prison-mailbox", "prison", "vendor", "service", "Mailbox", 507, 144, confidence="confirmed-location")
+mark("prison-yard", "prison", "territory", "area", "Yard", 433, 136, confidence="confirmed-location")
+mark("prison-gym", "prison", "territory", "area", "Gym", 433, 614, confidence="confirmed-location")
+mark("prison-west-block", "prison", "territory", "area", "West Block", 318, 524,
+     notes="Cell block.", confidence="confirmed-location")
+for pid, t, x, y in [("prison-execution", "Execution", 372, 559), ("prison-prank", "Prank", 310, 404), ("prison-spit", "Spit", 443, 251)]:
+    mark(pid, "prison", "loot", "interaction", t, x, y,
+         notes="In-game interaction point (named as-is in the game).", confidence="confirmed-location")
 
-# retire the old hand-drawn city/desert/motel SVGs
-for f in ["looty-bay.svg", "looty-bay-flat.svg", "desert.svg", "desert-flat.svg", "motel.svg", "motel-flat.svg"]:
+# retire the old hand-drawn SVGs
+for f in ["looty-bay.svg", "looty-bay-flat.svg", "desert.svg", "desert-flat.svg", "motel.svg", "motel-flat.svg",
+          "prison.svg", "prison-flat.svg", "sales-center.svg", "sales-center-flat.svg"]:
     p = f"{OUT_SVG}/{f}"
     if os.path.exists(p):
         os.remove(p)
