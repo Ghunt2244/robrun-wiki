@@ -4,8 +4,8 @@ const MAPS = {
   'looty-bay':   { name: 'Looty Bay (City)', img: 'looty-bay.webp', w: 4096, h: 3355 },
   'desert':      { name: 'Global Desert', img: 'desert.webp', w: 2694, h: 1984 },
   'motel':       { name: "Lenny's Motel", img: 'motel.webp', w: 2048, h: 1205 },
-  'sales-center':{ name: 'Sales Center / Hangar', img: 'sales-center.webp', w: 1000, h: 1000 },
-  'prison':      { name: 'Prison', img: 'prison.webp', w: 900, h: 700 },
+  'sales-center':{ name: 'Sales Center / Hangar', img: 'sales-center.svg', w: 1000, h: 1000 },
+  'prison':      { name: 'Prison', img: 'prison.svg', w: 900, h: 700 },
 };
 const CATS = {
   heist:     { label: 'Heist & Cash Targets', color: '#F59E0B' },
