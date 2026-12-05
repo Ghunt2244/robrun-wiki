@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description?: string; }
+const { title, description = "ROB RUN community wiki: interactive maps, item database, heist guides and calculators." } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { href: `${base}/map/`, label: "Maps" },
+  { href: `${base}/database/`, label: "Database" },
+  { href: `${base}/calculators/loadout/`, label: "Calculators" },
+  { href: `${base}/heists/`, label: "Heists & Guides" },
+  { href: `${base}/patch-notes/`, label: "Patch Notes" },
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} — ROB RUN // FIELD MANUAL</title>
+<meta name="description" content={description} />
+<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+<header class="sticky top-0 z-50 border-b border-edge bg-ink/95 backdrop-blur">
+  <div class="mx-auto max-w-7xl px-4 h-14 flex items-center gap-4">
+    <a href={`${base}/`} class="flex items-center gap-2 shrink-0">
+      <span class="text-amber font-mono font-bold tracking-tight text-sm sm:text-base">ROB RUN <span class="text-gray-500">//</span> FIELD MANUAL</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-1 ml-4">
+      {nav.map(n => (
+        <a href={n.href} class={`px-3 py-1.5 rounded-md text-sm transition-colors ${path.startsWith(n.href) || (n.label==='Calculators' && path.includes('/calculators/')) ? 'text-amber bg-surface' : 'text-gray-400 hover:text-gray-200 hover:bg-surface'}`}>{n.label}</a>
+      ))}
+    </nav>
+    <div class="flex-1"></div>
+    <button id="open-search" class="flex items-center gap-2 text-sm text-gray-400 bg-surface border border-edge rounded-md px-3 py-1.5 hover:border-amber/50 transition-colors">
+      <i data-lucide="search" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Search items, safes, guides…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button id="menu-btn" class="lg:hidden text-gray-300 p-1"><i data-lucide="menu" class="w-6 h-6"></i></button>
+  </div>
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-edge bg-ink px-4 py-2 flex flex-col">
+    {nav.map(n => (<a href={n.href} class="py-2 text-sm text-gray-300 border-b border-edge/50">{n.label}</a>))}
+  </nav>
+</header>
+
+<main class="flex-1 flex flex-col"><slot /></main>
+
+<footer class="border-t border-edge mt-8">
+  <div class="mx-auto max-w-7xl px-4 py-6 text-xs text-gray-500 flex flex-col sm:flex-row gap-2 sm:items-center">
+    <span>Fan-made field manual for ROB RUN (Steam, Early Access). Not affiliated with the developer.</span>
+    <span class="sm:ml-auto">Data: hub.robrun.de community wiki + Steam news. Unverified values are labelled.</span>
+  </div>
+</footer>
+
+<div id="search-modal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm">
+  <div class="mx-auto max-w-xl mt-24 card overflow-hidden shadow-2xl">
+    <div class="flex items-center gap-2 px-4 border-b border-edge">
+      <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+      <input id="search-input" type="text" placeholder="Search items, markers, heists, guides…" class="w-full bg-transparent py-3 text-sm outline-none placeholder:text-gray-600" />
+      <kbd>esc</kbd>
+    </div>
+    <div id="search-results" class="max-h-80 overflow-y-auto divide-y divide-edge/60"></div>
+  </div>
+</div>
+
+<script define:vars={{ base }}>
+window.__BASE = base;
+document.getElementById('menu-btn')?.addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
+const modal = document.getElementById('search-modal'), input = document.getElementById('search-input'), results = document.getElementById('search-results');
+let INDEX = null;
+async function loadIndex() {
+  if (INDEX) return INDEX;
+  const [items, markers, heists, guides] = await Promise.all([
+    fetch(base + '/data/items.json').then(r => r.json()),
+    fetch(base + '/data/markers.json').then(r => r.json()),
+    fetch(base + '/data/heists.json').then(r => r.json()),
+    fetch(base + '/data/guides.json').then(r => r.json()),
+  ]);
+  INDEX = [
+    ...items.map(i => ({ t: 'item', name: i.name, sub: i.category + (i.rarity ? ' · ' + i.rarity : ''), href: base + '/database/' + i.slug + '/' })),
+    ...markers.map(m => ({ t: 'marker', name: m.title, sub: m.category + ' · ' + m.mapId, href: base + '/map/?pin=' + m.id })),
+    ...heists.map(h => ({ t: 'heist', name: h.name, sub: (h.district || 'Looty Bay') + (h.specialJob ? ' · ' + h.specialJob : ''), href: base + '/heists/#' + h.id })),
+    ...guides.map(g => ({ t: 'guide', name: g.title, sub: 'Guide', href: base + '/heists/#' + g.id })),
+  ];
+  return INDEX;
+}
+const ICONS = { item: 'package', marker: 'map-pin', heist: 'landmark', guide: 'book-open' };
+function render(q) {
+  const ql = q.trim().toLowerCase();
+  const hits = !ql ? INDEX.slice(0, 12) : INDEX.filter(e => e.name.toLowerCase().includes(ql) || e.sub.toLowerCase().includes(ql)).slice(0, 20);
+  results.innerHTML = hits.length ? hits.map(e =>
+    `<a href="${e.href}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-edge/40">
+       <i data-lucide="${ICONS[e.t]}" class="w-4 h-4 text-amber shrink-0"></i>
+       <span class="text-sm">${e.name}</span>
+       <span class="ml-auto text-xs text-gray-500">${e.sub}</span></a>`).join('')
+    : '<div class="px-4 py-6 text-sm text-gray-500">Nothing found. Try another term.</div>';
+  if (window.lucide) lucide.createIcons();
+}
+function openModal() { modal.classList.remove('hidden'); input.value=''; loadIndex().then(() => render('')); input.focus(); }
+function closeModal() { modal.classList.add('hidden'); }
+document.getElementById('open-search').addEventListener('click', openModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+input.addEventListener('input', () => render(input.value));
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.classList.contains('hidden') ? openModal() : closeModal(); }
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+<script is:inline>
+window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
+</script>
+</body>
+</html>

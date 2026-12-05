@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+const base = import.meta.env.BASE_URL;
+const weapons = JSON.parse(readFileSync('public/data/weapons.json', 'utf8'));
+const withTiers = weapons.filter(w => w.shipmentTiers.length > 0);
+const noTiers = weapons.filter(w => w.shipmentTiers.length === 0);
+---
+<Base title="Shipments & Barter Flowchart">
+<div class="mx-auto max-w-7xl px-4 w-full pt-8">
+  <div class="flex items-center gap-2 text-xs font-mono text-gray-500 mb-1">
+    <a href={`${base}/calculators/loadout/`} class="hover:text-amber">LOADOUT & TTK</a> ·
+    <a href={`${base}/calculators/raid/`} class="hover:text-amber">RAID COST</a> ·
+    <a href={`${base}/calculators/shipments/`} class="text-amber">SHIPMENTS</a>
+  </div>
+  <h1 class="text-2xl font-bold">Shipments & Barter</h1>
+  <p class="text-sm text-gray-500 mt-1">Lenny's unlock tree for weapons, verified against 0.7.0.4005. Tick the tiers you're planning to unlock for a total. Lenny's tree also covers other categories — only weapon tiers are verified so far.</p>
+
+  <div class="sticky top-14 z-40 card p-4 mt-6 flex flex-wrap items-center gap-4">
+    <span class="text-sm text-gray-400">Planned unlocks:</span>
+    <span class="font-mono text-xl text-amber" id="sum-unlock">$0</span>
+    <span class="text-sm text-gray-400">+ gear cost:</span>
+    <span class="font-mono text-lg text-gray-200" id="sum-price">$0</span>
+    <span class="text-sm text-gray-400">prison risk:</span>
+    <span class="font-mono text-lg text-crimson" id="sum-prison">0 yrs</span>
+    <button id="clear" class="ml-auto text-xs text-gray-500 hover:text-amber">clear</button>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+    {withTiers.map(w => (
+      <div class="card p-4">
+        <div class="flex items-center justify-between">
+          <a href={`${base}/database/w-${w.id}/`} class="font-semibold hover:text-amber">{w.name}</a>
+          <span class="text-xs text-gray-500">{w.mk1.class}</span>
+        </div>
+        <div class="mt-3 space-y-1.5">
+          {w.shipmentTiers.map((t, i) => (
+            <label class="flex items-center gap-2 text-sm cursor-pointer p-1.5 rounded hover:bg-edge/30">
+              <input type="checkbox" class="accent-amber ship-check" data-unlock={t.unlock} data-price={t.price} data-prison={t.prisonYears || 0} />
+              <span class="font-mono text-xs text-gray-300 w-28 shrink-0">{t.tier.split(' ').slice(-2).join(' ')}</span>
+              <span class="text-xs text-gray-500">unlock <span class="text-amber font-mono">{t.unlock === 0 ? 'Free' : '$' + t.unlock.toLocaleString('en-US')}</span></span>
+              <span class="ml-auto text-xs font-mono text-gray-400">${t.price.toLocaleString('en-US')}</span>
+              {t.prisonYears && <span class="text-[10px] text-crimson font-mono">{t.prisonYears}y</span>}
+            </label>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {noTiers.length > 0 && (
+    <div class="card p-5 mt-6">
+      <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// UNLOCK PATH UNVERIFIED</h2>
+      <p class="text-sm text-gray-400">{noTiers.map(w => w.name).join(', ')} — world loot or unlock requirement not yet confirmed.</p>
+    </div>
+  )}
+
+  <div class="card p-5 mt-6 mb-6">
+    <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// KNOWN BARTER TRADES (LENNY'S MOTEL)</h2>
+    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+      <div class="flex items-center gap-2 p-3 bg-ink rounded-md border border-edge">
+        <span class="font-mono text-amber">3× Code Tablet (full)</span><i data-lucide="arrow-right" class="w-4 h-4 text-gray-500"></i><span>Glass Cutter</span>
+      </div>
+      <div class="flex items-center gap-2 p-3 bg-ink rounded-md border border-edge">
+        <span class="font-mono text-amber">Evidence</span><i data-lucide="arrow-right" class="w-4 h-4 text-gray-500"></i><span>Armory ID Card</span>
+      </div>
+      <div class="flex items-center gap-2 p-3 bg-ink rounded-md border border-edge">
+        <span class="font-mono text-amber">50× Decoder</span><i data-lucide="arrow-right" class="w-4 h-4 text-gray-500"></i><span>Eviction Right</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  const boxes = [...document.querySelectorAll('.ship-check')];
+  function run() {
+    let u = 0, p = 0, pr = 0;
+    boxes.filter(b => b.checked).forEach(b => { u += +b.dataset.unlock; p += +b.dataset.price; pr += +b.dataset.prison; });
+    document.getElementById('sum-unlock').textContent = '$' + u.toLocaleString('en-US');
+    document.getElementById('sum-price').textContent = '$' + p.toLocaleString('en-US');
+    document.getElementById('sum-prison').textContent = pr + ' yrs';
+  }
+  boxes.forEach(b => b.addEventListener('change', run));
+  document.getElementById('clear').addEventListener('click', () => { boxes.forEach(b => b.checked = false); run(); });
+})();
+</script>
+</Base>

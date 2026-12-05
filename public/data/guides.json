@@ -1,0 +1,64 @@
+[
+ {
+  "title": "Heists and loot",
+  "id": "heists-and-loot",
+  "body": "Flow: scout the building and the getaway route before you mask up. Keep staff at gunpoint so they do not raise the alarm. A team has three jobs: breaking in, hauling loot, providing cover.\n\nTargets: corner stores, gas stations, jewelry shops, bank vaults, police armories, a grand hotel and abandoned trailers (from developer posts and press). ATMs get restocked, arms stash locations \"leak\", and there are armored raids, deals and murders.\n\nDanger: as a masked Criminal, police and other criminals can attack you. If you die, you lose the contents of your bag.\n\nLoot types: gear, vehicle keys, weapon mods, keys to locked rooms, blueprints, land deeds, cash, valuables and cargo. Safes can be stolen and cracked at a base.\n\n##### Tactics in the store\n\n- Alarm first: turn off the alarm before you start.\n- Shoot the cameras, otherwise the alarm can still go off.\n- Cover every employee: anyone you do not threaten calls the police. You have to keep intimidating them.\n- Use the back door: pick the lock, go in, close the door behind you. From the street the store looks untouched.\n- Nothing is safe: other criminals can hit the same store, and a patrol can drive past by chance.\n- Purple room keys: safes in rooms behind purple or better room keys only open with the Mini Drill. Unlock it before you use such a key.\n\n### Uses\n\n- Lockpick\n- Notoriety level",
+  "rules": [
+   "Scout the building and route first.",
+   "Keep staff at gunpoint, or they raise the alarm."
+  ],
+  "unknown": [
+   "Cycle (days)",
+   "Max. party size",
+   "Max. members"
+  ]
+ },
+ {
+  "title": "Districts, settlements and levels",
+  "id": "districts-settlements-and-levels",
+  "body": "The global map has a hex grid and is split into districts made of individual settlements. A district's level (1 to 3) decides which features and purchase options are available. Each district has a central hub for selling loot.\n\nCosts since the patch of 2026-11-04: tier 1 settlements cost documents instead of cash. In tier 2 and 3 settlements the unlock and purchase costs of certain items were increased. The post names neither the affected items nor numbers.\n\nSpecial structures influence neighbouring settlements (defense, business bonuses, discounts); a settlement can sit next to several. Structure names are not published. District names and levels come from a map screenshot (see the individual district pages).\n\n##### Districts and vendor tier\n\nThere are 10 districts around Looty Bay: Rustvale, Fairfield, Dustbowl, Redstone, Loneford, Cascadas, Fallrock, Rivertown, El Peso and Highlands. Highlands is the central district; whoever holds it provides the Shadow Governor. There are no police in settlements, and dying there costs you your gear and the contents of your bag.\n\nThe tier on the Trade Laptop equals the level of the district your plot is in. Your house does not matter for it.\n\n| Plot | Vendor tier |\n| --- | --- |\n| no plot | I |\n| district level 2 | II |\n| district level 3 | III |\n\nOnly tenants of a district can sell at its Sales Center, anyone can walk in. The sale bonus depends on the district\u2019s level. Better cars need a higher-level district.\n\n##### The power pyramid\n\n| Tier | How you get there | What it gives |\n| --- | --- | --- |\n| Hobo | start, no plot | vendor tier I, you live in Lenny's Motel |\n| Settlement resident | rent a plot in a settlement | build a base, vendor tier by district; you pay taxes to the settlement owner |\n| Settlement owner | take over the settlement (Settlement Title) | a share of what residents spend and launder; you pay the district clan |\n| District clan | your clan conquers a district | a share of the taxes of all settlement owners in the district |\n| Shadow Governor | your clan holds Highlands | taxes all other clans |\n\nWith the weekly wipe the pyramid starts over. More on the levies under Taxes.",
+  "rules": [],
+  "unknown": [
+   "Cycle (days)",
+   "Max. party size",
+   "Max. members",
+   "Rules"
+  ]
+ },
+ {
+  "title": "Raids and security",
+  "id": "raids-and-security",
+  "body": "Defend: install fuses in your Security System. Attackers then need far more time and resources to hack it. Defense modules warn your allies about an ongoing attack.\n\nAttack: use a decoder on the Security System of the rival building. A fully hacked panel gives temporary access to the building. Act fast: the owners can repair the system and lock you out. Time for hauling out loot is limited. According to the Russian version, hacking is per building, not the whole base at once.\n\nOther rules: there is no classic offline raid protection. The Eviction Right (from Barters for 50 Decoders) takes a player\u2019s plot and the property on it, and you may keep part of it. It is used on the plot plan and needs a complete hack of all the base\u2019s security systems. Laundered money is safe and surviving structures can be rebuilt.\n\n- Electronic Fuses are not destroyed in a hack; protection is back after a repair. The more fuses, the more Decoders a hack takes.\n- A complete hack triggers a raid lock: some actions at the base are blocked for a while, moving too.\n- During a raid, vendors, the Black Market and unlocking Shipments are blocked.\n- The Alarm System comes in three versions: it warns only the owner, the owner and their clan, or all players at the location.\n- First Aid Cabinets at the base heal you and make your settlement a respawn point.\n- Leaving someone else\u2019s territory keeps you vulnerable for longer.",
+  "rules": [
+   "Access after the hack is time limited.",
+   "Owners can repair the system and lock attackers out."
+  ],
+  "unknown": [
+   "Cycle (days)",
+   "Max. party size",
+   "Max. members"
+  ]
+ },
+ {
+  "title": "Ways to make money",
+  "id": "ways-to-make-money",
+  "body": "After the intro quests you can do: heists, cargo hauling, base production, police service and the fight for territories.\n\n- Collect and sell loot (since the patch of 2026-11-04 dumpsters hold more cash)\n- Haul and flip cargo (since the patch of 2026-11-04: dismantling and selling shipments pays much more, but drop rates are lower and dismantling takes longer)\n- Produce goods at your base (base business profits are massively increased since the patch of 2026-11-04)\n- Join the police\n- Collect taxes as settlement owner or territory clan",
+  "rules": [],
+  "unknown": [
+   "Cycle (days)",
+   "Max. party size",
+   "Max. members",
+   "Rules"
+  ]
+ },
+ {
+  "title": "Wipe: Federal Raid",
+  "id": "wipe-federal-raid",
+  "body": "The \"Federal Raid (Wipe)\" happens every week. It puts everyone on the same starting line so the power struggle begins anew.\n\nWhat is wiped: plots, bases, weapons and cash. Their value is converted into jail time and authority.\n\nWhat stays: cosmetics, player name, tutorial progress, settings and accumulated jail time.\n\nThe more wealth at the wipe, the longer the sentence. According to the press, better results unlock status tattoos and unique appearance elements. Bank money is safe from theft until the next wipe. The cycle length may change later; switching clans is possible during a cycle.\n\nIf you think you lost progress, first check whether a wipe happened and that you use the right Steam account.\n\n##### Prison time\n\nA sentence starts at 1 year. Every $500,000 of property in the state adds a year; one state gives at most 40 years, and up to 10,000 years in total are possible. Prison time unlocks some goods in the Shipments tree. Tattoos and BCoin survive the confiscation. You can also turn yourself in to the feds; then everything in the current state is confiscated. You leave prison through escape points into a new state.",
+  "rules": [],
+  "unknown": [
+   "Max. party size",
+   "Max. members"
+  ]
+ }
+]

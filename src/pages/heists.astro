@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+const base = import.meta.env.BASE_URL;
+const heists = JSON.parse(readFileSync('public/data/heists.json', 'utf8'));
+const guides = JSON.parse(readFileSync('public/data/guides.json', 'utf8'));
+---
+<Base title="Heists & Guides">
+<div class="mx-auto max-w-7xl px-4 w-full pt-8">
+  <h1 class="text-2xl font-bold">Heists & Guides</h1>
+  <p class="text-sm text-gray-500 mt-1">Walkthroughs and mechanics, evidence-labelled. Anything not verified in game says so.</p>
+
+  <h2 class="font-mono text-sm text-gray-500 tracking-widest mt-8 mb-4">// HEIST TARGETS — LOOTY BAY</h2>
+  <div class="grid md:grid-cols-2 gap-4">
+    {heists.map(h => (
+      <article id={h.id} class="card p-5 scroll-mt-24">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-semibold text-lg">{h.name}</h3>
+          <span class={`chip shrink-0 ${h.evidence === 'confirmed' ? 'text-runc border-runc/40' : 'text-amber border-amber/40'}`}>{h.evidence}</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">{[h.district, h.size, h.specialJob && `Special job: ${h.specialJob}`].filter(Boolean).join(' · ')}</p>
+        <p class="text-sm text-gray-400 mt-3">{h.description}</p>
+        {h.howTo && <p class="text-sm text-gray-300 mt-3 border-l-2 border-amber/50 pl-3">{h.howTo}</p>}
+        <div class="mt-4">
+          <a href={`${base}/map/`} class="text-xs font-mono text-amber hover:underline">VIEW ON TACTICAL MAP →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2 class="font-mono text-sm text-gray-500 tracking-widest mt-10 mb-4">// MECHANICS GUIDES</h2>
+  <div class="space-y-4">
+    {guides.map(g => (
+      <details id={g.id} class="card p-5 group scroll-mt-24">
+        <summary class="cursor-pointer font-semibold flex items-center justify-between">
+          {g.title}
+          <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <div class="mt-4 text-sm text-gray-400 whitespace-pre-line leading-relaxed">{g.body}</div>
+        {g.rules.length > 0 && (
+          <ul class="mt-4 space-y-1">
+            {g.rules.map(r => <li class="text-sm text-gray-300 flex gap-2"><span class="text-amber">▸</span>{r}</li>)}
+          </ul>
+        )}
+        {g.unknown.length > 0 && (
+          <p class="mt-4 text-xs text-gray-600">Still open: {g.unknown.join(', ')}</p>
+        )}
+      </details>
+    ))}
+  </div>
+
+  <div class="card p-5 mt-8 mb-6">
+    <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// THE POWER PYRAMID</h2>
+    <div class="flex flex-wrap items-center gap-2 text-sm font-mono">
+      {['Hobo', 'Settlement Resident', 'Settlement Owner', 'District Clan', 'Shadow Governor'].map((t, i, a) => (
+        <span class="flex items-center gap-2">
+          <span class={`chip ${i === a.length - 1 ? 'text-amber border-amber/50' : 'text-gray-300'}`}>{t}</span>
+          {i < a.length - 1 && <i data-lucide="arrow-right" class="w-4 h-4 text-gray-600"></i>}
+        </span>
+      ))}
+    </div>
+    <p class="text-sm text-gray-400 mt-3">Rent a plot in a settlement to build a base and unlock vendor tiers. Take the settlement to skim what residents spend and launder. Hold a district for a cut of every settlement owner. Hold <span class="text-amber">Highlands</span> and your clan taxes every other clan — until the weekly wipe resets the pyramid.</p>
+  </div>
+</div>
+</Base>

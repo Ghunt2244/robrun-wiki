@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+const notes = JSON.parse(readFileSync('public/data/patchnotes.json', 'utf8'));
+const meta = JSON.parse(readFileSync('public/data/meta.json', 'utf8'));
+---
+<Base title="Patch Notes">
+<div class="mx-auto max-w-4xl px-4 w-full pt-8">
+  <h1 class="text-2xl font-bold">Patch Notes & Wipe Tracker</h1>
+  <p class="text-sm text-gray-500 mt-1">Steam news feed for ROB RUN. Current build: <span class="font-mono text-runc">{meta.gameVersion}</span> · wipes every {meta.wipeCycleDays} days.</p>
+
+  <div class="card p-5 mt-6 flex items-center gap-6">
+    <div>
+      <div class="text-xs font-mono text-gray-500">NEXT EXPECTED WIPE</div>
+      <div id="wipe-clock" class="font-mono text-2xl text-amber mt-1">—</div>
+    </div>
+    <p class="text-xs text-gray-500">First wipe ran Nov 11, 2026, 18:00 CET on the Nov 4 servers; the cycle runs weekly from there. Exact timing per server may vary — check the in-game schedule.</p>
+  </div>
+
+  <div class="mt-8 space-y-3">
+    {notes.map(n => (
+      <article class="card p-5">
+        <div class="flex items-center gap-3">
+          <span class={`chip ${n.kind === 'Patch notes' ? 'text-amber border-amber/40' : 'text-prec border-prec/40'}`}>{n.kind}</span>
+          <span class="text-xs text-gray-500 font-mono">{n.date}</span>
+        </div>
+        <h2 class="font-semibold mt-2">{n.title}</h2>
+        <p class="text-sm text-gray-400 mt-1">{n.snippet}</p>
+      </article>
+    ))}
+  </div>
+</div>
+<script is:inline>
+(function () {
+  const first = new Date('2026-11-11T18:00:00+01:00').getTime();
+  const week = 7 * 24 * 3600 * 1000;
+  function tick() {
+    let next = first;
+    const now = Date.now();
+    while (next < now) next += week;
+    let s = Math.floor((next - now) / 1000);
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60);
+    document.getElementById('wipe-clock').textContent = `${d}d ${h}h ${m}m`;
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</Base>

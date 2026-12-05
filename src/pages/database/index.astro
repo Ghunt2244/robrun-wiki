@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+const base = import.meta.env.BASE_URL;
+const items = JSON.parse(readFileSync('public/data/items.json', 'utf8'));
+const cats = [...new Set(items.map(i => i.category))];
+const rarities = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'exotic'];
+const rColor = { common: '#9CA3AF', uncommon: '#22C55E', rare: '#3B82F6', epic: '#A855F7', legendary: '#F59E0B', exotic: '#EC4899' };
+const money = (n) => n == null ? '—' : '$' + n.toLocaleString('en-US');
+---
+<Base title="Item Database">
+<div class="mx-auto max-w-7xl px-4 w-full pt-8 flex gap-6 items-start">
+  <aside class="w-52 shrink-0 card p-4 hidden md:block sticky top-20">
+    <div class="text-xs font-mono text-gray-500 mb-2">CATEGORY</div>
+    <div id="f-cats" class="space-y-1 mb-4">
+      {cats.map(c => (
+        <label class="flex items-center gap-2 text-sm cursor-pointer text-gray-300">
+          <input type="checkbox" value={c} checked class="accent-amber" /> {c}
+          <span class="ml-auto text-xs text-gray-600">{items.filter(i => i.category === c).length}</span>
+        </label>
+      ))}
+    </div>
+    <div class="text-xs font-mono text-gray-500 mb-2">RARITY</div>
+    <div id="f-rar" class="space-y-1">
+      {rarities.map(r => (
+        <label class="flex items-center gap-2 text-sm cursor-pointer text-gray-300">
+          <input type="checkbox" value={r} checked class="accent-amber" />
+          <span class="w-2.5 h-2.5 rounded-full" style={`background:${rColor[r]}`}></span> {r}
+        </label>
+      ))}
+    </div>
+  </aside>
+  <div class="flex-1 min-w-0">
+    <div class="flex items-center gap-3 mb-4">
+      <h1 class="text-xl font-bold">Item Database</h1>
+      <span id="count" class="chip text-gray-400">{items.length} entries</span>
+      <span class="flex-1"></span>
+      <input id="q" type="text" placeholder="Filter by name…" class="bg-surface border border-edge rounded-md px-3 py-1.5 text-sm outline-none focus:border-amber/60 w-48" />
+    </div>
+    <div class="card overflow-x-auto">
+      <table class="w-full text-sm" id="db-table">
+        <thead>
+          <tr class="text-left text-xs text-gray-500 font-mono border-b border-edge">
+            <th class="p-3 cursor-pointer" data-sort="name">NAME</th>
+            <th class="p-3 cursor-pointer" data-sort="category">CATEGORY</th>
+            <th class="p-3 cursor-pointer" data-sort="rarity">RARITY</th>
+            <th class="p-3 cursor-pointer text-right" data-sort="sellPrice">SELL PRICE</th>
+            <th class="p-3 cursor-pointer text-right" data-sort="buyPrice">BUY (BM)</th>
+            <th class="p-3 text-right">EVIDENCE</th>
+          </tr>
+        </thead>
+        <tbody id="db-body">
+          {items.map(i => (
+            <tr class="border-b border-edge/50 hover:bg-edge/20" data-name={i.name.toLowerCase()} data-category={i.category} data-rarity={i.rarity || ''}>
+              <td class="p-3">
+                <a href={`${base}/database/${i.slug}/`} class="flex items-center gap-2 hover:text-amber font-medium">
+                  <span class="w-2 h-2 rounded-full shrink-0" style={`background:${rColor[i.rarity] || '#4B5563'}`}></span>{i.name}
+                </a>
+              </td>
+              <td class="p-3 text-gray-400">{i.category}<span class="text-gray-600"> · {i.subcategory}</span></td>
+              <td class="p-3 text-gray-400">{i.rarity || '—'}</td>
+              <td class="p-3 text-right font-mono text-amber" data-v={i.sellPrice ?? -1}>{money(i.sellPrice)}</td>
+              <td class="p-3 text-right font-mono text-gray-300" data-v={i.buyPrice ?? -1}>{money(i.buyPrice)}</td>
+              <td class="p-3 text-right"><span class={`chip ${i.evidence === 'confirmed' ? 'text-runc border-runc/40' : 'text-amber border-amber/40'}`}>{i.evidence}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-gray-600 mt-3">Prices are community-verified sell values where shown; fence vs. desert hub split and weight/stack data are still open — help fill them in via the sources listed in the footer.</p>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  const rows = [...document.querySelectorAll('#db-body tr')];
+  const q = document.getElementById('q');
+  function apply() {
+    const cats = [...document.querySelectorAll('#f-cats input:checked')].map(i => i.value);
+    const rar = [...document.querySelectorAll('#f-rar input:checked')].map(i => i.value);
+    const ql = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(r => {
+      const ok = cats.includes(r.dataset.category) && (rar.includes(r.dataset.rarity) || r.dataset.rarity === '') && r.dataset.name.includes(ql);
+      r.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    document.getElementById('count').textContent = n + ' entries';
+  }
+  document.querySelectorAll('#f-cats input, #f-rar input').forEach(i => i.addEventListener('change', apply));
+  q.addEventListener('input', apply);
+  let sortKey = null, asc = true;
+  const RANK = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4, exotic: 5 };
+  document.querySelectorAll('[data-sort]').forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.sort; asc = sortKey === k ? !asc : true; sortKey = k;
+    const body = document.getElementById('db-body');
+    rows.sort((a, b) => {
+      let va, vb;
+      if (k === 'sellPrice' || k === 'buyPrice') { va = +a.children[k === 'sellPrice' ? 3 : 4].dataset.v; vb = +b.children[k === 'sellPrice' ? 3 : 4].dataset.v; }
+      else if (k === 'rarity') { va = RANK[a.dataset.rarity] ?? -1; vb = RANK[b.dataset.rarity] ?? -1; }
+      else { va = a.dataset[k]; vb = b.dataset[k]; }
+      return (va < vb ? -1 : va > vb ? 1 : 0) * (asc ? 1 : -1);
+    });
+    rows.forEach(r => body.appendChild(r));
+  }));
+})();
+</script>
+</Base>

@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+const base = import.meta.env.BASE_URL;
+const read = (f) => JSON.parse(readFileSync(`public/data/${f}`, 'utf8'));
+const meta = read('meta.json');
+const items = read('items.json');
+const markers = read('markers.json');
+const heists = read('heists.json');
+const notes = read('patchnotes.json');
+const featured = ['looty-bay-bank', 'grand-hotel', 'art-gallery', 'police-evidence-vault']
+  .map(id => heists.find(h => h.id === id)).filter(Boolean);
+const TOOLS = [
+  { href: `${base}/map/`, icon: 'map', title: 'Interactive Maps', desc: 'Looty Bay, the Desert, Lenny\'s Motel, Sales Center and Prison with filterable markers.' },
+  { href: `${base}/calculators/loadout/`, icon: 'crosshair', title: 'Loadout & TTK Builder', desc: 'Build a kit, price it, then duel any two weapons across armor tiers.' },
+  { href: `${base}/calculators/raid/`, icon: 'bomb', title: 'Raid Cost Calculator', desc: 'Drills, decoders and explosives per wall and door tier, with material costs.' },
+  { href: `${base}/calculators/shipments/`, icon: 'network', title: 'Barter & Shipments Tree', desc: 'Lenny\'s unlock tiers: what each shipment costs and what it opens up.' },
+];
+const CHECKLIST = [
+  { id: 'prison', label: 'Escape Prison (tutorial)', note: 'Learn movement, searching and the basics.' },
+  { id: 'motel', label: 'Settle at Lenny\'s Motel', note: 'Black Market access, cash storage, neutral hub.' },
+  { id: 'fence', label: 'First fence run', note: 'Loot a house or store in Looty Bay and sell at a Sales Center.' },
+  { id: 'account', label: 'Open a bank account', note: 'As a Civilian at Looty Bay Bank — unlocks laundering at your base.' },
+  { id: 'plot', label: 'Rent a desert land plot', note: 'Tier 1 plots take documents, not cash. Unlocks base building.' },
+  { id: 'barter', label: 'First barter at Lenny', note: 'Trade finds for tools like the Glass Cutter (3 Code Tablets).' },
+];
+---
+<Base title="Home">
+<section class="mx-auto max-w-7xl px-4 w-full pt-8 grid lg:grid-cols-2 gap-6">
+  <a href={`${base}/map/`} class="card relative overflow-hidden group block">
+    <img src={`${base}/maps/looty-bay.svg`} alt="Looty Bay tactical map preview" class="w-full h-64 sm:h-80 object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent"></div>
+    <div class="absolute bottom-0 p-5">
+      <div class="chip text-amber border-amber/40 mb-2"><i data-lucide="map-pin" class="w-3 h-3"></i> LOOTY BAY // CITY</div>
+      <h1 class="text-2xl font-bold text-white">Tactical Map</h1>
+      <p class="text-sm text-gray-400 mt-1">Safes, fence vans, exfils, heist targets and loot spawns on one filterable board.</p>
+      <span class="inline-flex items-center gap-2 mt-3 bg-amber text-ink font-semibold text-sm px-4 py-2 rounded-md group-hover:bg-amber/90">
+        <i data-lucide="maximize-2" class="w-4 h-4"></i> Launch Fullscreen Tactical Map
+      </span>
+    </div>
+  </a>
+  <div class="flex flex-col gap-4">
+    <div class="card p-5">
+      <label class="text-xs text-gray-500 font-mono">QUICK SEARCH</label>
+      <button onclick="document.getElementById('open-search').click()" class="mt-2 w-full flex items-center gap-2 bg-ink border border-edge rounded-md px-3 py-2.5 text-sm text-gray-500 hover:border-amber/50 text-left">
+        <i data-lucide="search" class="w-4 h-4"></i> Gold Bar, Safe Key, BIG EGG, Drill… <kbd class="ml-auto">Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4 flex-1">
+      <div class="card p-5"><div class="text-3xl font-mono font-bold text-amber">{meta.counts.items}</div><div class="text-xs text-gray-500 mt-1">Database entries</div></div>
+      <div class="card p-5"><div class="text-3xl font-mono font-bold text-prec">{markers.length}</div><div class="text-xs text-gray-500 mt-1">Mapped markers</div></div>
+      <div class="card p-5"><div class="text-3xl font-mono font-bold text-r_epi">{meta.counts.weapons}</div><div class="text-xs text-gray-500 mt-1">Weapons profiled</div></div>
+      <div class="card p-5"><div class="text-lg font-mono font-bold text-runc">{meta.gameVersion}</div><div class="text-xs text-gray-500 mt-1">Current patch · wipe every {meta.wipeCycleDays} days</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 w-full mt-10">
+  <h2 class="font-mono text-sm text-gray-500 tracking-widest mb-4">// CORE TOOLS</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {TOOLS.map(t => (
+      <a href={t.href} class="card p-5 hover:border-amber/50 transition-colors group">
+        <i data-lucide={t.icon} class="w-6 h-6 text-amber"></i>
+        <h3 class="font-semibold mt-3 group-hover:text-amber transition-colors">{t.title}</h3>
+        <p class="text-sm text-gray-400 mt-1">{t.desc}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 w-full mt-10">
+  <h2 class="font-mono text-sm text-gray-500 tracking-widest mb-4">// FEATURED HEIST TARGETS</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {featured.map(h => (
+      <a href={`${base}/heists/#${h.id}`} class="card p-5 hover:border-crimson/60 transition-colors block">
+        <div class="flex items-center justify-between">
+          <i data-lucide={h.id === 'looty-bay-bank' ? 'landmark' : h.id === 'art-gallery' ? 'egg' : h.id === 'grand-hotel' ? 'hotel' : 'shield'} class="w-6 h-6 text-crimson"></i>
+          <span class={`chip ${h.evidence === 'confirmed' ? 'text-runc border-runc/40' : 'text-amber border-amber/40'}`}>{h.evidence}</span>
+        </div>
+        <h3 class="font-semibold mt-3">{h.name}</h3>
+        <p class="text-xs text-gray-500 mt-1">{h.district ? h.district + ' · ' : ''}{h.size || 'Target'}{h.specialJob ? ' · ' + h.specialJob : ''}</p>
+        <div class="mt-3 text-xs text-gray-400">
+          {h.id === 'looty-bay-bank' && <span><span class="text-amber font-mono">Entry:</span> Drill + 3× Mini Drill, Bank ID Card. 3 large safes, 12 deposit boxes.</span>}
+          {h.id === 'art-gallery' && <span><span class="text-amber font-mono">Entry:</span> Glass Cutter (3 Code Tablets at Barter) or Keycard V6. Fabergé egg + 2 large safes.</span>}
+          {h.id === 'grand-hotel' && <span><span class="text-amber font-mono">Entry:</span> Unverified — dev-named "Lambo Heist". Walkthrough needed.</span>}
+          {h.id === 'police-evidence-vault' && <span><span class="text-amber font-mono">Entry:</span> Unverified — police armories listed as targets in dev posts.</span>}
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 w-full mt-10 mb-4 grid lg:grid-cols-3 gap-6">
+  <div class="lg:col-span-2">
+    <h2 class="font-mono text-sm text-gray-500 tracking-widest mb-4">// LATEST PATCH NOTES</h2>
+    <div class="card divide-y divide-edge/60">
+      {notes.slice(0, 5).map(n => (
+        <a href={`${base}/patch-notes/`} class="flex gap-4 p-4 hover:bg-edge/30 transition-colors">
+          <span class={`chip shrink-0 self-start ${n.kind === 'Patch notes' ? 'text-amber border-amber/40' : 'text-prec border-prec/40'}`}>{n.kind}</span>
+          <span>
+            <span class="block text-sm font-medium">{n.title}</span>
+            <span class="block text-xs text-gray-500 mt-0.5">{n.snippet}</span>
+          </span>
+          <span class="ml-auto text-xs text-gray-500 font-mono shrink-0">{n.date}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div>
+    <h2 class="font-mono text-sm text-gray-500 tracking-widest mb-4">// BEGINNER PROGRESSION</h2>
+    <div class="card p-4">
+      <p class="text-xs text-gray-500 mb-3">Saved on this device.</p>
+      <ul id="checklist" class="space-y-2">
+        {CHECKLIST.map(c => (
+          <li>
+            <label class="flex items-start gap-3 p-2 rounded-md hover:bg-edge/30 cursor-pointer">
+              <input type="checkbox" data-check={c.id} class="mt-1 accent-amber" />
+              <span>
+                <span class="block text-sm font-medium">{c.label}</span>
+                <span class="block text-xs text-gray-500">{c.note}</span>
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-3 h-1.5 bg-edge rounded-full overflow-hidden"><div id="check-bar" class="h-full bg-amber transition-all" style="width:0%"></div></div>
+    </div>
+  </div>
+</section>
+<script is:inline>
+(function () {
+  const KEY = 'rr-checklist-v1';
+  const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const boxes = document.querySelectorAll('[data-check]');
+  function bar() {
+    const done = [...boxes].filter(b => b.checked).length;
+    document.getElementById('check-bar').style.width = (done / boxes.length * 100) + '%';
+  }
+  boxes.forEach(b => {
+    b.checked = !!state[b.dataset.check];
+    b.addEventListener('change', () => { state[b.dataset.check] = b.checked; localStorage.setItem(KEY, JSON.stringify(state)); bar(); });
+  });
+  bar();
+})();
+</script>
+</Base>

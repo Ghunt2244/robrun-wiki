@@ -1,0 +1,832 @@
+[
+ {
+  "id": "heist-bank",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "bank",
+  "title": "Looty Bay Bank",
+  "coords": [
+   1135,
+   685
+  ],
+  "requiredTool": "Drill + 3\u00d7 Mini Drill + Bank ID Card",
+  "respawnSec": null,
+  "lootTable": [
+   {
+    "itemId": "bank-money-bag",
+    "dropRate": null
+   },
+   {
+    "itemId": "gold-bar",
+    "dropRate": null
+   }
+  ],
+  "imageUrl": null,
+  "notes": "Downtown. 3 large safes, 12 deposit boxes. Gold Vault special job. Open a bank account here as a Civilian to unlock laundering.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-art-gallery",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "gallery",
+  "title": "Art Gallery (BIG EGG)",
+  "coords": [
+   1690,
+   635
+  ],
+  "requiredTool": "Glass Cutter (3 Code Tablets at Barter) or Keycard V6",
+  "respawnSec": null,
+  "lootTable": [
+   {
+    "itemId": "big-egg-53",
+    "dropRate": null
+   }
+  ],
+  "imageUrl": null,
+  "notes": "Palm Side. Exhibit Theft special job: the Faberg\u00e9 egg display piece. Keycard opens vault with 2 large safes.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-mansion",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "mansion",
+  "title": "Aristocrat's Mansion",
+  "coords": [
+   455,
+   330
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Loraine Hills. High-tier residential target.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-cottage5",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "cottage",
+  "title": "Cottage No. 5",
+  "coords": [
+   330,
+   520
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Loraine Hills residential target.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "heist-luxury-cottage",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "cottage",
+  "title": "Luxury Cottage",
+  "coords": [
+   560,
+   540
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Loraine Hills residential target.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "shop-pharmacy",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "pharmacy",
+  "title": "Pharmacy (Sunny Beach)",
+  "coords": [
+   880,
+   1065
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sunny Beach. Safe Key Pharmacy Sunny Beach exists in the key database.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "shop-gun-east",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "gun-shop",
+  "title": "Gun Shop East",
+  "coords": [
+   1865,
+   857
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Room Key Gun Shop East exists in the key database.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "hub-lennys",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "hub",
+  "title": "Lenny's Motel (city access)",
+  "coords": [
+   1370,
+   1177
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Starting accommodation: tutorial, Black Market access, cash storage, Barter dealer, neutral hub.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "vendor-sales-center",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "sell",
+  "title": "Sales Center (Dockside)",
+  "coords": [
+   345,
+   935
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sell loot here. Settlement residents can offload goods; anyone can walk in.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "atm-1",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #1",
+  "coords": [
+   1000,
+   520
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "approx"
+ },
+ {
+  "id": "atm-2",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #2",
+  "coords": [
+   1250,
+   760
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "approx"
+ },
+ {
+  "id": "atm-3",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #3",
+  "coords": [
+   1560,
+   540
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "approx"
+ },
+ {
+  "id": "atm-4",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "atm",
+  "title": "ATM #4",
+  "coords": [
+   700,
+   1060
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "ATMs get restocked over time.",
+  "confidence": "approx"
+ },
+ {
+  "id": "parking-1",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal #1",
+  "coords": [
+   950,
+   860
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Free rental car when you have no active vehicle.",
+  "confidence": "approx"
+ },
+ {
+  "id": "parking-2",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal #2",
+  "coords": [
+   1400,
+   460
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Free rental car when you have no active vehicle.",
+  "confidence": "approx"
+ },
+ {
+  "id": "parking-3",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal #3",
+  "coords": [
+   1730,
+   930
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Free rental car when you have no active vehicle.",
+  "confidence": "approx"
+ },
+ {
+  "id": "parking-4",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal #4",
+  "coords": [
+   380,
+   830
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Free rental car when you have no active vehicle.",
+  "confidence": "approx"
+ },
+ {
+  "id": "camera-1",
+  "mapId": "looty-bay",
+  "category": "loot",
+  "subcategory": "camera",
+  "title": "Security Camera #1",
+  "coords": [
+   1120,
+   550
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Shoot cameras before a heist or the alarm can still go off.",
+  "confidence": "approx"
+ },
+ {
+  "id": "camera-2",
+  "mapId": "looty-bay",
+  "category": "loot",
+  "subcategory": "camera",
+  "title": "Security Camera #2",
+  "coords": [
+   1350,
+   700
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Shoot cameras before a heist or the alarm can still go off.",
+  "confidence": "approx"
+ },
+ {
+  "id": "camera-3",
+  "mapId": "looty-bay",
+  "category": "loot",
+  "subcategory": "camera",
+  "title": "Security Camera #3",
+  "coords": [
+   1600,
+   760
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Shoot cameras before a heist or the alarm can still go off.",
+  "confidence": "approx"
+ },
+ {
+  "id": "exfil-west",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "exfil",
+  "title": "West Exfil",
+  "coords": [
+   96,
+   700
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District exfil border.",
+  "confidence": "approx"
+ },
+ {
+  "id": "exfil-east",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "exfil",
+  "title": "East Exfil",
+  "coords": [
+   2000,
+   700
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District exfil border.",
+  "confidence": "approx"
+ },
+ {
+  "id": "exfil-north",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "exfil",
+  "title": "North Exfil",
+  "coords": [
+   760,
+   60
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District exfil border.",
+  "confidence": "approx"
+ },
+ {
+  "id": "exfil-pier",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "exfil",
+  "title": "Pier Exfil",
+  "coords": [
+   1100,
+   1300
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District exfil border.",
+  "confidence": "approx"
+ },
+ {
+  "id": "fence-van-1",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "fence",
+  "title": "Fence Van (reported)",
+  "coords": [
+   620,
+   760
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Fence vans move; sell stolen goods for cash. Position reported by the community, verify in game.",
+  "confidence": "reported"
+ },
+ {
+  "id": "loot-jewelry-1",
+  "mapId": "looty-bay",
+  "category": "loot",
+  "subcategory": "jewelry",
+  "title": "Jewelry Shop (reported)",
+  "coords": [
+   1290,
+   610
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Jewelry shops are named heist targets in dev posts; exact stock varies.",
+  "confidence": "reported"
+ },
+ {
+  "id": "hidden-room-1",
+  "mapId": "looty-bay",
+  "category": "heist",
+  "subcategory": "hidden",
+  "title": "Hidden Room (reported)",
+  "coords": [
+   550,
+   420
+  ],
+  "requiredTool": "Mini Drill",
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rooms behind purple-or-better room keys need the Mini Drill for their safes.",
+  "confidence": "reported"
+ },
+ {
+  "id": "district-highlands",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Highlands District",
+  "coords": [
+   1024,
+   700
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Central district. The clan holding Highlands provides the Shadow Governor, who taxes all other clans.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-rustvale",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Rustvale District",
+  "coords": [
+   1283,
+   779
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-fairfield",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Fairfield District",
+  "coords": [
+   1024,
+   907
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-dustbowl",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Dustbowl District",
+  "coords": [
+   764,
+   987
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-redstone",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Redstone District",
+  "coords": [
+   764,
+   779
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-loneford",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Loneford District",
+  "coords": [
+   1024,
+   492
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-cascadas",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Cascadas District",
+  "coords": [
+   1283,
+   571
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-fallrock",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Fallrock District",
+  "coords": [
+   1542,
+   492
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-rivertown",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "Rivertown District",
+  "coords": [
+   505,
+   907
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "district-el-peso",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "district",
+  "title": "El Peso District",
+  "coords": [
+   1283,
+   987
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "District tier, plot costs and tax rates unverified \u2014 check in game.",
+  "confidence": "approx"
+ },
+ {
+  "id": "city-looty-bay",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "city",
+  "title": "Looty Bay (city)",
+  "coords": [
+   210,
+   1385
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "The city for heists, deals, armored raids and murders.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "motel-lenny",
+  "mapId": "motel",
+  "category": "vendor",
+  "subcategory": "npc",
+  "title": "Lenny",
+  "coords": [
+   270,
+   230
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Tutorial, shipments and unlock tree.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "motel-blackmarket",
+  "mapId": "motel",
+  "category": "vendor",
+  "subcategory": "blackmarket",
+  "title": "Black Market",
+  "coords": [
+   270,
+   530
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Buy unlocked weapons and gear.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "motel-barter",
+  "mapId": "motel",
+  "category": "vendor",
+  "subcategory": "barter",
+  "title": "Barter Dealer",
+  "coords": [
+   620,
+   615
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Trade finds for tools \u2014 e.g. Glass Cutter for 3 full Code Tablets; armory ID Card for Evidence.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "motel-storage",
+  "mapId": "motel",
+  "category": "vendor",
+  "subcategory": "storage",
+  "title": "Cash Storage",
+  "coords": [
+   620,
+   445
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Neutral cash storage.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-sell",
+  "mapId": "sales-center",
+  "category": "vendor",
+  "subcategory": "sell",
+  "title": "Sell Counter",
+  "coords": [
+   310,
+   250
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Only tenants of the district can sell at its Sales Center; sale bonus scales with district level.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-laptop",
+  "mapId": "sales-center",
+  "category": "vendor",
+  "subcategory": "trade-laptop",
+  "title": "Trade Laptop",
+  "coords": [
+   310,
+   530
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-hangar",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "vehicle",
+  "title": "Hangar Bay",
+  "coords": [
+   800,
+   390
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Better cars need a higher-level district.",
+  "confidence": "approx"
+ },
+ {
+  "id": "prison-start",
+  "mapId": "prison",
+  "category": "loot",
+  "subcategory": "start",
+  "title": "Tutorial Start (your cell)",
+  "coords": [
+   260,
+   250
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Prison escape is the tutorial and the first step of the beginner route.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-armory",
+  "mapId": "prison",
+  "category": "heist",
+  "subcategory": "armory",
+  "title": "Prison Armory",
+  "coords": [
+   940,
+   250
+  ],
+  "requiredTool": "Armory ID Card (Barter: Evidence)",
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Police armories are listed heist targets; the armory ID Card trades for Evidence at the Barter.",
+  "confidence": "reported"
+ },
+ {
+  "id": "prison-exit",
+  "mapId": "prison",
+  "category": "vendor",
+  "subcategory": "exfil",
+  "title": "Gate House Exit",
+  "coords": [
+   940,
+   540
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Escape route.",
+  "confidence": "approx"
+ }
+]

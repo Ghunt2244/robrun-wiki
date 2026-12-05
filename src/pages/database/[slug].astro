@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+export function getStaticPaths() {
+  const items = JSON.parse(readFileSync('public/data/items.json', 'utf8'));
+  return items.map(i => ({ params: { slug: i.slug }, props: { item: i } }));
+}
+const base = import.meta.env.BASE_URL;
+const { item } = Astro.props;
+const markers = JSON.parse(readFileSync('public/data/markers.json', 'utf8'));
+const spawnMarkers = markers.filter(m =>
+  (m.lootTable || []).some(l => l.itemId === item.id) ||
+  (m.notes || '').toLowerCase().includes(item.name.toLowerCase()));
+const s = item.stats || {};
+const rColor = { common: '#9CA3AF', uncommon: '#22C55E', rare: '#3B82F6', epic: '#A855F7', legendary: '#F59E0B', exotic: '#EC4899' };
+const money = (n) => n == null ? '—' : '$' + n.toLocaleString('en-US');
+const isWeapon = item.category === 'Weapons';
+const statRows = [
+  ['Class', s.class], ['Body / head damage', s.bodyDamage != null ? `${s.bodyDamage} / ${s.headDamage}${s.pellets ? ` × ${s.pellets} pellets` : ''}` : null],
+  ['Fire rate', s.fireRate ? s.fireRate + '/s' : null], ['Firing mode', s.firingMode],
+  ['Magazine', s.magazine], ['Reload', s.reloadSec ? s.reloadSec + ' s' : null],
+  ['Full damage to', s.fullDamageToM ? s.fullDamageToM + ' m' : null], ['Range', s.rangeM ? s.rangeM + ' m' : null],
+  ['Ammo', s.ammo],
+].filter(([, v]) => v != null);
+---
+<Base title={item.name}>
+<div class="mx-auto max-w-7xl px-4 w-full pt-8">
+  <a href={`${base}/database/`} class="text-xs text-gray-500 hover:text-amber">← Database</a>
+  <div class="flex flex-wrap items-center gap-3 mt-2">
+    <h1 class="text-2xl font-bold">{item.name}</h1>
+    {item.rarity && <span class="chip" style={`color:${rColor[item.rarity]};border-color:${rColor[item.rarity]}66`}>{item.rarity}</span>}
+    <span class="chip text-gray-400">{item.category} · {item.subcategory}</span>
+    <span class={`chip ${item.evidence === 'confirmed' ? 'text-runc border-runc/40' : 'text-amber border-amber/40'}`}>{item.evidence}</span>
+  </div>
+  {item.description && <p class="text-gray-400 mt-2 max-w-2xl">{item.description}</p>}
+
+  <div class="grid lg:grid-cols-3 gap-6 mt-6">
+    <div class="lg:col-span-2 space-y-6">
+      <div class="card p-5">
+        <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// WHERE TO FIND</h2>
+        {spawnMarkers.length > 0 ? (
+          <div class="space-y-2">
+            {spawnMarkers.map(m => (
+              <a href={`${base}/map/?pin=${m.id}`} class="flex items-center gap-3 p-2 rounded-md hover:bg-edge/30">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amber shrink-0"></i>
+                <span class="text-sm">{m.title}</span>
+                <span class="text-xs text-gray-500">{m.mapId} · X{m.coords[0]} Y{m.coords[1]}</span>
+                <span class="ml-auto text-xs text-amber font-mono">OPEN ON MAP →</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="text-sm text-gray-500">No spawn pins mapped yet.
+          {item.acquisition && item.acquisition.length > 0 && <span class="block mt-2">{item.acquisition.map(a => <span class="block">• {a}</span>)}</span>}
+          </p>
+        )}
+      </div>
+
+      {isWeapon && item.tiers && item.tiers.length > 0 && (
+        <div class="card p-5">
+          <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// SHIPMENT TIERS (LENNY)</h2>
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-xs text-gray-500 font-mono border-b border-edge">
+              <th class="py-2">TIER</th><th class="text-right">UNLOCK</th><th class="text-right">PRICE</th><th class="text-right">PRISON TIME</th>
+            </tr></thead>
+            <tbody>
+              {item.tiers.map(t => (
+                <tr class="border-b border-edge/50">
+                  <td class="py-2">{t.tier}</td>
+                  <td class="text-right font-mono text-amber">{t.unlock === 0 ? 'Free' : money(t.unlock)}</td>
+                  <td class="text-right font-mono">{money(t.price)}</td>
+                  <td class="text-right text-gray-400">{t.prisonYears ? t.prisonYears + ' yrs' : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div class="card p-5">
+        <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// BARTER & CRAFTING</h2>
+        {item.barterRecipe && item.barterRecipe.length > 0 ? <p class="text-sm">Recipe data</p> : (
+          <p class="text-sm text-gray-500">No known barter recipe. Known trades so far: Glass Cutter for 3 full Code Tablets · Armory ID Card for Evidence (both at Lenny's Barter).</p>
+        )}
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="card p-5">
+        <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// STAT CARD</h2>
+        <dl class="text-sm space-y-2">
+          <div class="flex justify-between"><dt class="text-gray-500">Sell price</dt><dd class="font-mono text-amber">{money(item.sellPrice)}</dd></div>
+          {item.buyPrice != null && <div class="flex justify-between"><dt class="text-gray-500">Black Market</dt><dd class="font-mono">{money(item.buyPrice)}</dd></div>}
+          {statRows.map(([k, v]) => (
+            <div class="flex justify-between"><dt class="text-gray-500">{k}</dt><dd class="font-mono">{v}</dd></div>
+          ))}
+          {s.damageByRange && (
+            <div><dt class="text-gray-500 mb-1">Damage by range</dt>
+              <dd class="flex gap-1 flex-wrap">{s.damageByRange.map(d => <span class="chip text-gray-300">{d.damage} {d.mode} {d.m}m</span>)}</dd></div>
+          )}
+          <div class="flex justify-between"><dt class="text-gray-500">Weight</dt><dd class="font-mono text-gray-600">open</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Stack size</dt><dd class="font-mono">{item.stackSize ?? '—'}</dd></div>
+        </dl>
+      </div>
+      {isWeapon && (
+        <a href={`${base}/calculators/loadout/?a=${item.id.replace(/^w-/, '')}`} class="card p-5 block hover:border-amber/50 transition-colors">
+          <div class="flex items-center gap-2 text-amber"><i data-lucide="swords" class="w-4 h-4"></i><span class="text-sm font-semibold">Duel this weapon</span></div>
+          <p class="text-xs text-gray-500 mt-1">Open the TTK simulator with {item.name} loaded.</p>
+        </a>
+      )}
+    </div>
+  </div>
+</div>
+</Base>

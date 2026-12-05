@@ -1,0 +1,180 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+const base = import.meta.env.BASE_URL;
+const weapons = JSON.parse(readFileSync('public/data/weapons.json', 'utf8'));
+const armor = JSON.parse(readFileSync('public/data/armor.json', 'utf8'));
+const ARMOR_TIERS = [
+  { name: 'None', value: 0, resist: 0 },
+  { name: 'Light Body Armor', value: 25, resist: 0 },
+  { name: 'Medium Body Armor', value: 50, resist: 0 },
+  { name: 'Assault Body Armor', value: 75, resist: 0 },
+  { name: 'Heavy Body Armor', value: 100, resist: 0 },
+  { name: 'Bastion Body Armor', value: 100, resist: 0.25 },
+];
+---
+<Base title="Loadout Builder & Duel Simulator">
+<div class="mx-auto max-w-7xl px-4 w-full pt-8">
+  <div class="flex items-center gap-2 text-xs font-mono text-gray-500 mb-1">
+    <a href={`${base}/calculators/loadout/`} class="text-amber">LOADOUT & TTK</a> ·
+    <a href={`${base}/calculators/raid/`} class="hover:text-amber">RAID COST</a> ·
+    <a href={`${base}/calculators/shipments/`} class="hover:text-amber">SHIPMENTS</a>
+  </div>
+  <h1 class="text-2xl font-bold">Loadout Builder & Weapon Duel Simulator</h1>
+  <p class="text-sm text-gray-500 mt-1">MK1 stats, verified in game 0.7.0.4005. TTK assumes the gun is drawn, every shot hits, and the target does not heal.</p>
+
+  <div class="grid lg:grid-cols-2 gap-6 mt-6">
+    <!-- loadout -->
+    <div class="card p-5">
+      <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-4">// KIT BUILDER</h2>
+      <div id="slots" class="space-y-3"></div>
+      <div class="flex justify-between items-center mt-5 pt-4 border-t border-edge">
+        <span class="text-sm text-gray-400">Total kit cost (Black Market / last known)</span>
+        <span id="kit-cost" class="font-mono text-xl text-amber">$0</span>
+      </div>
+      <p class="text-[11px] text-gray-600 mt-2">Weight data is still open for most items — cost only for now.</p>
+    </div>
+
+    <!-- duel -->
+    <div class="card p-5">
+      <h2 class="font-mono text-xs text-gray-500 tracking-widest mb-4">// 1v1 DUEL SIMULATOR</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-gray-500">WEAPON A</label>
+          <select id="wa" class="mt-1 w-full bg-ink border border-edge rounded-md px-2 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">WEAPON B</label>
+          <select id="wb" class="mt-1 w-full bg-ink border border-edge rounded-md px-2 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">DISTANCE</label>
+          <select id="dist" class="mt-1 w-full bg-ink border border-edge rounded-md px-2 py-2 text-sm">
+            {[5, 10, 15, 20, 30, 40, 50, 75, 100, 150].map(d => <option value={d} selected={d === 30}>{d} m</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">TARGET ARMOR</label>
+          <select id="armor" class="mt-1 w-full bg-ink border border-edge rounded-md px-2 py-2 text-sm">
+            {ARMOR_TIERS.map((a, i) => <option value={i}>{a.name}{a.value ? ` (${a.value}${a.resist ? ', 25% resist' : ''})` : ''}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">AIM</label>
+          <select id="aim" class="mt-1 w-full bg-ink border border-edge rounded-md px-2 py-2 text-sm">
+            <option value="body">Body</option><option value="head">Head</option>
+          </select>
+        </div>
+      </div>
+      <div id="verdict" class="mt-5 p-4 rounded-md bg-ink border border-edge text-center"></div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="text-xs text-gray-500 font-mono border-b border-edge text-left">
+            <th class="py-2">STAT</th><th class="text-right" id="th-a">A</th><th class="text-right" id="th-b">B</th>
+          </tr></thead>
+          <tbody id="duel-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="wdata" type="application/json" set:html={JSON.stringify(weapons)}></script>
+<script id="adata" type="application/json" set:html={JSON.stringify(ARMOR_TIERS)}></script>
+<script id="gear" type="application/json" set:html={JSON.stringify(armor)}></script>
+<script is:inline>
+(function () {
+  const W = JSON.parse(document.getElementById('wdata').textContent);
+  const ARMOR = JSON.parse(document.getElementById('adata').textContent);
+  const GEAR = JSON.parse(document.getElementById('gear').textContent);
+  const money = n => n == null ? '—' : '$' + n.toLocaleString('en-US');
+
+  /* kit builder */
+  const SLOTS = [
+    ['Primary', W.filter(w => ['Rifle', 'SMG', 'Shotgun', 'LMG'].includes(w.mk1.class))],
+    ['Secondary', W.filter(w => ['Pistol', 'Revolver'].includes(w.mk1.class))],
+    ['Sniper', W.filter(w => w.mk1.class === 'Sniper' || /reaper|harris/i.test(w.name))],
+    ['Armor', GEAR.filter(g => /armor/i.test(g.name))],
+    ['Bag', GEAR.filter(g => /bag|backpack|pouch/i.test(g.name))],
+  ];
+  const slotsEl = document.getElementById('slots');
+  slotsEl.innerHTML = SLOTS.map(([label, opts], i) => `
+    <div class="flex items-center gap-3">
+      <span class="w-20 text-xs font-mono text-gray-500">${label.toUpperCase()}</span>
+      <select data-slot="${i}" class="flex-1 bg-ink border border-edge rounded-md px-2 py-2 text-sm">
+        <option value="">— empty —</option>
+        ${opts.map(o => `<option value="${o.id}" data-price="${(o.mk1 && o.mk1.blackMarketPrice) || o.price || 0}">${o.name}${o.mk1 ? ' MK1' : ''} — ${money((o.mk1 && o.mk1.blackMarketPrice) || o.price)}</option>`).join('')}
+      </select>
+    </div>`).join('');
+  function kitCost() {
+    let t = 0;
+    slotsEl.querySelectorAll('select').forEach(s => { const o = s.selectedOptions[0]; if (o && o.dataset.price) t += +o.dataset.price; });
+    document.getElementById('kit-cost').textContent = money(t);
+  }
+  slotsEl.querySelectorAll('select').forEach(s => s.addEventListener('change', kitCost));
+
+  /* duel */
+  const wa = document.getElementById('wa'), wb = document.getElementById('wb');
+  const opts = W.map(w => `<option value="${w.id}">${w.name} MK1 (${w.mk1.class || '?'})</option>`).join('');
+  wa.innerHTML = opts; wb.innerHTML = opts;
+  wb.selectedIndex = 1;
+  const params = new URLSearchParams(location.search);
+  if (params.get('a')) wa.value = params.get('a');
+  if (params.get('b')) wb.value = params.get('b');
+
+  function dmgAt(w, d) {
+    const pts = w.mk1.damageByRange;
+    if (!pts || !pts.length) return null;
+    if (d <= pts[0].m) return pts[0].damage;
+    for (let i = 1; i < pts.length; i++) {
+      if (d <= pts[i].m) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        return p0.damage + (p1.damage - p0.damage) * (d - p0.m) / (p1.m - p0.m);
+      }
+    }
+    return pts[pts.length - 1].damage;
+  }
+  function simulate(w, dist, armor, aim) {
+    const base = aim === 'head' ? w.mk1.headDamage : w.mk1.bodyDamage;
+    if (base == null || !w.rpm) return null;
+    const scale = w.mk1.damageByRange && w.mk1.bodyDamage ? dmgAt(w, dist) / w.mk1.bodyDamage : 1;
+    let dmg = base * scale * (1 - armor.resist);
+    const effHP = 100 + armor.value;
+    const shots = Math.max(1, Math.ceil(effHP / dmg));
+    const mag = w.mk1.magazine || 999;
+    const reloads = Math.floor((shots - 1) / mag);
+    const ttk = (shots - 1) / (w.rpm / 60) + reloads * (w.mk1.reloadSec || 0);
+    return { shots, dmg, ttk, reloads };
+  }
+  function run() {
+    const A = W.find(w => w.id === wa.value), B = W.find(w => w.id === wb.value);
+    const dist = +document.getElementById('dist').value;
+    const armor = ARMOR[+document.getElementById('armor').value];
+    const aim = document.getElementById('aim').value;
+    const ra = simulate(A, dist, armor, aim), rb = simulate(B, dist, armor, aim);
+    document.getElementById('th-a').textContent = A.name; document.getElementById('th-b').textContent = B.name;
+    const v = document.getElementById('verdict');
+    if (!ra || !rb) { v.innerHTML = '<span class="text-gray-500 text-sm">Missing verified stats for one of these weapons.</span>'; }
+    else {
+      const win = ra.ttk <= rb.ttk ? A : B, diff = Math.abs(ra.ttk - rb.ttk);
+      v.innerHTML = `<div class="text-2xl font-mono font-bold text-amber">${win.name} MK1</div>
+        <div class="text-sm text-gray-400 mt-1">knocks down first — ${diff.toFixed(2)} s faster at ${dist} m, ${aim === 'head' ? 'headshots' : 'body shots'}, vs ${armor.name}</div>`;
+    }
+    const rows = [
+      ['Shots to kill', ra?.shots, rb?.shots],
+      ['Damage per shot', ra ? ra.dmg.toFixed(1) : null, rb ? rb.dmg.toFixed(1) : null],
+      ['Time to kill', ra ? ra.ttk.toFixed(2) + ' s' : null, rb ? rb.ttk.toFixed(2) + ' s' : null],
+      ['Effective DPS', ra ? (ra.dmg * A.rpm / 60).toFixed(0) : null, rb ? (rb.dmg * B.rpm / 60).toFixed(0) : null],
+      ['Magazine', A.mk1.magazine, B.mk1.magazine],
+      ['Reloads needed', ra?.reloads, rb?.reloads],
+    ];
+    document.getElementById('duel-rows').innerHTML = rows.map(([k, a, b]) =>
+      `<tr class="border-b border-edge/50"><td class="py-2 text-gray-500">${k}</td>
+       <td class="text-right font-mono">${a ?? '—'}</td><td class="text-right font-mono">${b ?? '—'}</td></tr>`).join('');
+  }
+  [wa, wb, document.getElementById('dist'), document.getElementById('armor'), document.getElementById('aim')]
+    .forEach(el => el.addEventListener('change', run));
+  run();
+})();
+</script>
+</Base>
