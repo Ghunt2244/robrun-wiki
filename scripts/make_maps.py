@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Maps + markers for the ROB RUN Field Manual.
 
-All five maps use REAL game data. City, desert and motel: robrun.info atlas
-(original Unity scene geometry, datamined positions). Prison and Sales Center:
-real in-game map stills with named pins via robrunwiki.net's interactive map,
-whose city pins also supply parking terminals, fence vans and cargo exchanges
-(calibrated onto the datamined city geometry, mean error ~24px on 4096px).
+City, desert and motel maps use real game geometry (robrun.info atlas).
+Prison and Sales Center use ORIGINAL schematic backgrounds drawn in the game's
+real coordinate spaces, with real pin positions from robrunwiki.net's map data
+(the game's map stills are Kefir copyright with no documented reuse license, so
+they are not hosted here; the source map is linked from the map page).
+robrunwiki.net pins also supply parking terminals, fence vans and cargo
+exchanges (calibrated onto the datamined city geometry, ~24px mean error).
 City exits confirmed against unofficialrobrun.com: only 2 bridge exits exist."""
 import json, os
 
@@ -194,11 +196,22 @@ def label(x, y, text, size=22, color="#6B7280", anchor="middle", mono=True, opac
     return (f"<text x='{x}' y='{y}' fill='{color}' font-size='{size}' text-anchor='{anchor}' {f} "
             f"letter-spacing='2' opacity='{opacity}'>{text}</text>")
 
-def svg_wrap(w, h, body, name):
+def svg_wrap(w, h, body, name, caption="HAND-DRAWN (NO PUBLIC LAYOUT)"):
     return (f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}'>"
             f"<rect width='{w}' height='{h}' fill='{INK}'/>{grid(w,h)}{body}"
-            f"<text x='{w-24}' y='{h-24}' fill='#374151' font-size='18' text-anchor='end' font-family='ui-monospace,monospace'>ROB RUN // {name} — HAND-DRAWN (NO PUBLIC LAYOUT)</text>"
+            f"<text x='{w-24}' y='{h-24}' fill='#374151' font-size='18' text-anchor='end' font-family='ui-monospace,monospace'>ROB RUN // {name} — {caption}</text>"
             f"</svg>")
+
+def schematic(w, h):
+    """Original schematic backdrop: grid, double border, crosshair ticks. No invented geometry -
+    the pins carry the real positions, the backdrop deliberately shows no room layout."""
+    parts = [f"<rect x='24' y='24' width='{w-48}' height='{h-48}' fill='none' stroke='{EDGE}' stroke-width='2'/>",
+             f"<rect x='36' y='36' width='{w-72}' height='{h-72}' fill='none' stroke='{GRID}' stroke-width='1'/>",
+             f"<line x1='{w/2}' y1='24' x2='{w/2}' y2='44' stroke='{EDGE}' stroke-width='2'/>",
+             f"<line x1='{w/2}' y1='{h-44}' x2='{w/2}' y2='{h-24}' stroke='{EDGE}' stroke-width='2'/>",
+             f"<line x1='24' y1='{h/2}' x2='44' y2='{h/2}' stroke='{EDGE}' stroke-width='2'/>",
+             f"<line x1='{w-44}' y1='{h/2}' x2='{w-24}' y2='{h/2}' stroke='{EDGE}' stroke-width='2'/>"]
+    return "".join(parts)
 
 REMOVE_FLAT = []
 def block(x, y, w, h, fill=SURF, stroke=EDGE, sw=2, ext=0, kind="bldg", name=None, label_frag=None):
@@ -223,9 +236,11 @@ def begin(map_id, w, h, img):
     BUILDINGS[map_id] = {"w": w, "h": h, "img": img, "buildings": []}
     REMOVE_FLAT = []
 
-# ---- SALES CENTER (real still, 1000x1000, pins via robrunwiki.net) ----
+# ---- SALES CENTER (original schematic, 1000x1000; real pin positions via robrunwiki.net) ----
 # The Sales Center is a desert airstrip/hangar compound; each district has one.
-begin("sales-center", 1000, 1000, "maps/sales-center.webp")
+# No documented reuse basis for the game's map stills (Kefir ToS: no copying without written consent),
+# so the background is our own schematic in the game's real coordinate space; pins keep the real positions.
+begin("sales-center", 1000, 1000, "maps/sales-center.svg")
 mark("sc-buyer", "sales-center", "vendor", "sell", "Buyer", 544, 518,
      notes="Sells your stolen goods. Only tenants of the district can sell at its Sales Center; sale bonus scales with district level. "
            "Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.",
@@ -253,9 +268,11 @@ for i, (x, y) in enumerate([(470, 337), (780, 766)]):
 for i, (x, y) in enumerate([(545, 460), (535, 539), (571, 517), (538, 527), (528, 470), (583, 518)]):
     mark(f"sc-door-{i+1}", "sales-center", "loot", "door", f"Door #{i+1}", x, y,
          notes="Door on the main building; some doors are locked.", confidence="confirmed-location")
+open(f"{OUT_SVG}/sales-center.svg", "w").write(svg_wrap(1000, 1000, schematic(1000, 1000), "SALES CENTER",
+    "ORIGINAL SCHEMATIC · REAL PIN POSITIONS VIA ROBRUNWIKI.NET"))
 
-# ---- PRISON (real still, 900x700, pins via robrunwiki.net) ----
-begin("prison", 900, 700, "maps/prison.webp")
+# ---- PRISON (original schematic, 900x700; real pin positions via robrunwiki.net) ----
+begin("prison", 900, 700, "maps/prison.svg")
 mark("prison-tattoo", "prison", "vendor", "npc", "Tattoo Artist", 542, 355,
      notes="Prison NPC.", confidence="confirmed-location")
 mark("prison-taskboard", "prison", "vendor", "service", "Task Board", 548, 165,
@@ -269,10 +286,12 @@ mark("prison-west-block", "prison", "territory", "area", "West Block", 318, 524,
 for pid, t, x, y in [("prison-execution", "Execution", 372, 559), ("prison-prank", "Prank", 310, 404), ("prison-spit", "Spit", 443, 251)]:
     mark(pid, "prison", "loot", "interaction", t, x, y,
          notes="In-game interaction point (named as-is in the game).", confidence="confirmed-location")
+open(f"{OUT_SVG}/prison.svg", "w").write(svg_wrap(900, 700, schematic(900, 700), "PRISON",
+    "ORIGINAL SCHEMATIC · REAL PIN POSITIONS VIA ROBRUNWIKI.NET"))
 
-# retire the old hand-drawn SVGs
+# retire the old hand-drawn SVGs and the copied game stills (no documented reuse basis)
 for f in ["looty-bay.svg", "looty-bay-flat.svg", "desert.svg", "desert-flat.svg", "motel.svg", "motel-flat.svg",
-          "prison.svg", "prison-flat.svg", "sales-center.svg", "sales-center-flat.svg"]:
+          "prison-flat.svg", "sales-center-flat.svg", "prison.webp", "sales-center.webp"]:
     p = f"{OUT_SVG}/{f}"
     if os.path.exists(p):
         os.remove(p)
