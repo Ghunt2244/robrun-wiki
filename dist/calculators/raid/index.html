@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Raid &amp; Base Cost Calculator — ROB RUN // FIELD MANUAL</title><meta name="description" content="ROB RUN community wiki: interactive maps, item database, heist guides and calculators."><link rel="icon" href="/robrun-wiki//favicon.svg" type="image/svg+xml"><script type="module" src="/robrun-wiki/_astro/Base.astro_astro_type_script_index_0_lang.BIvWjRZa.js"></script><link rel="stylesheet" href="/robrun-wiki/_astro/Base.Ch1dSsjQ.css"></head><body class="min-h-screen flex flex-col antialiased"><header class="sticky top-0 z-50 border-b border-edge bg-ink/95 backdrop-blur"><div class="mx-auto max-w-7xl px-4 h-14 flex items-center gap-4"><a href="/robrun-wiki//" class="flex items-center gap-2 shrink-0"><span class="text-amber font-mono font-bold tracking-tight text-sm sm:text-base">ROB RUN <span class="text-gray-500">//</span> FIELD MANUAL</span></a><nav class="hidden lg:flex items-center gap-1 ml-4"><a href="/robrun-wiki//map/" class="px-3 py-1.5 rounded-md text-sm transition-colors text-gray-400 hover:text-gray-200 hover:bg-surface">Maps</a><a href="/robrun-wiki//database/" class="px-3 py-1.5 rounded-md text-sm transition-colors text-gray-400 hover:text-gray-200 hover:bg-surface">Database</a><a href="/robrun-wiki//calculators/loadout/" class="px-3 py-1.5 rounded-md text-sm transition-colors text-amber bg-surface">Calculators</a><a href="/robrun-wiki//heists/" class="px-3 py-1.5 rounded-md text-sm transition-colors text-gray-400 hover:text-gray-200 hover:bg-surface">Heists &amp; Guides</a><a href="/robrun-wiki//patch-notes/" class="px-3 py-1.5 rounded-md text-sm transition-colors text-gray-400 hover:text-gray-200 hover:bg-surface">Patch Notes</a></nav><div class="flex-1"></div><button id="open-search" class="flex items-center gap-2 text-sm text-gray-400 bg-surface border border-edge rounded-md px-3 py-1.5 hover:border-amber/50 transition-colors"><i data-lucide="search" class="w-4 h-4"></i><span class="hidden sm:inline">Search items, safes, guides…</span><kbd>Ctrl K</kbd></button><button id="menu-btn" class="lg:hidden text-gray-300 p-1"><i data-lucide="menu" class="w-6 h-6"></i></button></div><nav id="mobile-nav" class="hidden lg:hidden border-t border-edge bg-ink px-4 py-2 flex flex-col"><a href="/robrun-wiki//map/" class="py-2 text-sm text-gray-300 border-b border-edge/50">Maps</a><a href="/robrun-wiki//database/" class="py-2 text-sm text-gray-300 border-b border-edge/50">Database</a><a href="/robrun-wiki//calculators/loadout/" class="py-2 text-sm text-gray-300 border-b border-edge/50">Calculators</a><a href="/robrun-wiki//heists/" class="py-2 text-sm text-gray-300 border-b border-edge/50">Heists &amp; Guides</a><a href="/robrun-wiki//patch-notes/" class="py-2 text-sm text-gray-300 border-b border-edge/50">Patch Notes</a></nav></header><main class="flex-1 flex flex-col"><div class="mx-auto max-w-5xl px-4 w-full pt-8"><div class="flex items-center gap-2 text-xs font-mono text-gray-500 mb-1"><a href="/robrun-wiki//calculators/loadout/" class="hover:text-amber">LOADOUT & TTK</a> ·<a href="/robrun-wiki//calculators/raid/" class="text-amber">RAID COST</a> ·<a href="/robrun-wiki//calculators/shipments/" class="hover:text-amber">SHIPMENTS</a></div><h1 class="text-2xl font-bold">Raid & Base Cost Calculator</h1><p class="text-sm text-gray-500 mt-1">How base raiding works in 0.7.0.4005: a <span class="text-gray-300">Decoder</span> on each building's Security System; fuses make hacks slower and costlier. An <span class="text-gray-300">Eviction Right</span> (50 Decoders at the Barter) takes the whole plot after a complete hack.</p><div class="grid md:grid-cols-2 gap-6 mt-6"><div class="card p-5"><h2 class="font-mono text-xs text-gray-500 tracking-widest mb-4">// TARGET BASE</h2><div class="space-y-4"><div><label class="text-xs text-gray-500">BUILDINGS WITH SECURITY SYSTEMS</label><input id="b-count" type="number" min="1" max="20" value="1" class="mt-1 w-full bg-ink border border-edge rounded-md px-3 py-2 text-sm"></div><div><label class="text-xs text-gray-500">FUSES PER SYSTEM: <span id="f-label" class="text-amber font-mono">0</span></label><input id="f-count" type="range" min="0" max="10" value="0" class="mt-2 w-full accent-amber"><p class="text-[11px] text-gray-600 mt-1">More fuses = more Decoders per hack. The exact fuse-to-decoder ratio is unverified; estimate below uses 1 extra Decoder per fuse — edit with your own ratio once confirmed.</p></div><div><label class="text-xs text-gray-500">DECODERS PER SYSTEM (BASE)</label><input id="d-base" type="number" min="1" max="50" value="1" class="mt-1 w-full bg-ink border border-edge rounded-md px-3 py-2 text-sm"></div><div><label class="text-xs text-gray-500">YOUR DECODER UNIT COST ($)</label><input id="d-cost" type="number" min="0" value="0" class="mt-1 w-full bg-ink border border-edge rounded-md px-3 py-2 text-sm" placeholder="what you paid / craft cost"></div></div></div><div class="space-y-6"><div class="card p-5"><h2 class="font-mono text-xs text-gray-500 tracking-widest mb-4">// RAID REQUIREMENT <span class="chip text-amber border-amber/40 ml-2">estimate</span></h2><div class="text-center py-4"><div id="total-decoders" class="text-5xl font-mono font-bold text-crimson">1</div><div class="text-sm text-gray-500 mt-1">Decoders for a complete hack</div><div id="total-cost" class="text-lg font-mono text-amber mt-3">$0</div></div><ul class="text-xs text-gray-500 space-y-1.5 mt-2"><li>• Access after a hack is time-limited; owners can repair and lock you out.</li><li>• A complete hack triggers a raid lock — some base actions and moving are blocked.</li><li>• During a raid, vendors, Black Market and Shipment unlocks are blocked.</li><li>• Fuses are not destroyed; protection returns after repair.</li></ul></div><div class="card p-5"><h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// EVICTION RIGHT TRACKER <span class="chip text-runc border-runc/40 ml-2">confirmed</span></h2><p class="text-sm text-gray-400">Barter price: <span class="font-mono text-amber">50 Decoders</span>. Takes a player's plot and property after a complete hack of every security system.</p><div class="flex items-center gap-3 mt-3"><input id="ev-have" type="number" min="0" value="0" class="w-24 bg-ink border border-edge rounded-md px-3 py-2 text-sm"><span class="text-sm text-gray-500">decoders owned →</span><span id="ev-left" class="font-mono text-amber">50 to go</span></div></div><div class="card p-5"><h2 class="font-mono text-xs text-gray-500 tracking-widest mb-3">// HEIST TOOL REFERENCE</h2><table class="w-full text-sm"><tbody><tr class="border-b border-edge/50"><td class="py-2">Mini Drill</td><td class="text-right font-mono text-amber">$18,000</td><td class="text-right text-xs text-gray-500">safes behind purple+ room keys, bank large safes</td></tr><tr class="border-b border-edge/50"><td class="py-2">Drill</td><td class="text-right font-mono text-gray-500">price open</td><td class="text-right text-xs text-gray-500">bank vault doors</td></tr><tr class="border-b border-edge/50"><td class="py-2">Lockpick</td><td class="text-right font-mono text-amber">$297</td><td class="text-right text-xs text-gray-500">back doors, stores</td></tr><tr><td class="py-2">Glass Cutter</td><td class="text-right font-mono text-gray-300">3 Code Tablets</td><td class="text-right text-xs text-gray-500">gallery display piece (barter)</td></tr></tbody></table></div></div></div></div><script>
+(function () {
+  const $ = id => document.getElementById(id);
+  function run() {
+    const b = +$('b-count').value, f = +$('f-count').value, d = +$('d-base').value, c = +$('d-cost').value;
+    $('f-label').textContent = f;
+    const total = b * (d + f);
+    $('total-decoders').textContent = total;
+    $('total-cost').textContent = '$' + (total * c).toLocaleString('en-US');
+    const have = +$('ev-have').value;
+    $('ev-left').textContent = Math.max(0, 50 - have) + ' to go';
+  }
+  ['b-count', 'f-count', 'd-base', 'd-cost', 'ev-have'].forEach(id => $(id).addEventListener('input', run));
+  run();
+})();
+</script></main><footer class="border-t border-edge mt-8"><div class="mx-auto max-w-7xl px-4 py-6 text-xs text-gray-500 flex flex-col sm:flex-row gap-2 sm:items-center"><span>Fan-made field manual for ROB RUN (Steam, Early Access). Not affiliated with the developer.</span><span class="sm:ml-auto">Data: hub.robrun.de community wiki + Steam news. Unverified values are labelled.</span></div></footer><div id="search-modal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm"><div class="mx-auto max-w-xl mt-24 card overflow-hidden shadow-2xl"><div class="flex items-center gap-2 px-4 border-b border-edge"><i data-lucide="search" class="w-4 h-4 text-gray-500"></i><input id="search-input" type="text" placeholder="Search items, markers, heists, guides…" class="w-full bg-transparent py-3 text-sm outline-none placeholder:text-gray-600"><kbd>esc</kbd></div><div id="search-results" class="max-h-80 overflow-y-auto divide-y divide-edge/60"></div></div></div><script>(function(){const base = "/robrun-wiki/";
+
+window.__BASE = base;
+document.getElementById('menu-btn')?.addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
+const modal = document.getElementById('search-modal'), input = document.getElementById('search-input'), results = document.getElementById('search-results');
+let INDEX = null;
+async function loadIndex() {
+  if (INDEX) return INDEX;
+  const [items, markers, heists, guides] = await Promise.all([
+    fetch(base + '/data/items.json').then(r => r.json()),
+    fetch(base + '/data/markers.json').then(r => r.json()),
+    fetch(base + '/data/heists.json').then(r => r.json()),
+    fetch(base + '/data/guides.json').then(r => r.json()),
+  ]);
+  INDEX = [
+    ...items.map(i => ({ t: 'item', name: i.name, sub: i.category + (i.rarity ? ' · ' + i.rarity : ''), href: base + '/database/' + i.slug + '/' })),
+    ...markers.map(m => ({ t: 'marker', name: m.title, sub: m.category + ' · ' + m.mapId, href: base + '/map/?pin=' + m.id })),
+    ...heists.map(h => ({ t: 'heist', name: h.name, sub: (h.district || 'Looty Bay') + (h.specialJob ? ' · ' + h.specialJob : ''), href: base + '/heists/#' + h.id })),
+    ...guides.map(g => ({ t: 'guide', name: g.title, sub: 'Guide', href: base + '/heists/#' + g.id })),
+  ];
+  return INDEX;
+}
+const ICONS = { item: 'package', marker: 'map-pin', heist: 'landmark', guide: 'book-open' };
+function render(q) {
+  const ql = q.trim().toLowerCase();
+  const hits = !ql ? INDEX.slice(0, 12) : INDEX.filter(e => e.name.toLowerCase().includes(ql) || e.sub.toLowerCase().includes(ql)).slice(0, 20);
+  results.innerHTML = hits.length ? hits.map(e =>
+    `<a href="${e.href}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-edge/40">
+       <i data-lucide="${ICONS[e.t]}" class="w-4 h-4 text-amber shrink-0"></i>
+       <span class="text-sm">${e.name}</span>
+       <span class="ml-auto text-xs text-gray-500">${e.sub}</span></a>`).join('')
+    : '<div class="px-4 py-6 text-sm text-gray-500">Nothing found. Try another term.</div>';
+  if (window.lucide) lucide.createIcons();
+}
+function openModal() { modal.classList.remove('hidden'); input.value=''; loadIndex().then(() => render('')); input.focus(); }
+function closeModal() { modal.classList.add('hidden'); }
+document.getElementById('open-search').addEventListener('click', openModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+input.addEventListener('input', () => render(input.value));
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.classList.contains('hidden') ? openModal() : closeModal(); }
+  if (e.key === 'Escape') closeModal();
+});
+})();</script><script>
+window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
+</script></body></html>

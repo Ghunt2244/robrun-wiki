@@ -1,0 +1,17 @@
+{
+ "gameVersion": "0.7.0.4005",
+ "gameStage": "Early Access",
+ "launchDate": "2026-11-04",
+ "wipeCycleDays": 7,
+ "lastPatchDate": "2026-12-04",
+ "counts": {
+  "items": 367,
+  "weapons": 17,
+  "valuables": 231,
+  "heists": 7
+ },
+ "sources": [
+  "hub.robrun.de wiki (evidence-labelled, verified in game 0.7.0.4005)",
+  "Steam news feed for ROB RUN (app 4262460)"
+ ]
+}

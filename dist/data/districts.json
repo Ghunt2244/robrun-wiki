@@ -1,0 +1,62 @@
+[
+ {
+  "id": "highlands",
+  "name": "Highlands",
+  "tier": null,
+  "note": "Central district. The clan holding Highlands provides the Shadow Governor, who taxes all other clans."
+ },
+ {
+  "id": "rustvale",
+  "name": "Rustvale",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "fairfield",
+  "name": "Fairfield",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "dustbowl",
+  "name": "Dustbowl",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "redstone",
+  "name": "Redstone",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "loneford",
+  "name": "Loneford",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "cascadas",
+  "name": "Cascadas",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "fallrock",
+  "name": "Fallrock",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "rivertown",
+  "name": "Rivertown",
+  "tier": null,
+  "note": null
+ },
+ {
+  "id": "el-peso",
+  "name": "El Peso",
+  "tier": null,
+  "note": null
+ }
+]
