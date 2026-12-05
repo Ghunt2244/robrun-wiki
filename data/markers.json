@@ -728,72 +728,582 @@
   "confidence": "confirmed-location"
  },
  {
-  "id": "exfil-west",
+  "id": "exit-sunny-beach",
   "mapId": "looty-bay",
   "category": "vendor",
   "subcategory": "exfil",
-  "title": "West Highway Exfil",
+  "title": "Exit \u00b7 Sunny Beach (west bridge)",
   "coords": [
-   8,
-   2487
+   220,
+   2490
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
-  "confidence": "approx"
+  "notes": "One of only 2 city exits. Cross the bridge exit zone to leave Looty Bay and end Criminal status; the visit timer ('Leave the city before the feds arrive') costs a Criminal their carried gear at zero. Police can temporarily roadblock bridges.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "exfil-east",
+  "id": "exit-downtown",
   "mapId": "looty-bay",
   "category": "vendor",
   "subcategory": "exfil",
-  "title": "East Bridge Exfil",
+  "title": "Exit \u00b7 Downtown (east bridge)",
   "coords": [
-   4088,
-   1117
+   3990,
+   2455
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
-  "confidence": "approx"
+  "notes": "One of only 2 city exits. Cross the bridge exit zone to leave Looty Bay and end Criminal status; the visit timer ('Leave the city before the feds arrive') costs a Criminal their carried gear at zero. Police can temporarily roadblock bridges.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "exfil-southeast",
+  "id": "hospital",
   "mapId": "looty-bay",
   "category": "vendor",
-  "subcategory": "exfil",
-  "title": "East Highway Exfil (south)",
+  "subcategory": "hospital",
+  "title": "Hospital",
   "coords": [
-   4088,
-   2587
+   2234,
+   2270
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
-  "confidence": "approx"
+  "notes": "Parkside. The city hospital.",
+  "confidence": "confirmed-location"
  },
  {
-  "id": "exfil-pier",
+  "id": "fence-loraine-hills",
   "mapId": "looty-bay",
   "category": "vendor",
-  "subcategory": "exfil",
-  "title": "Pier Exfil",
+  "subcategory": "fence",
+  "title": "Fence Van \u00b7 Loraine Hills beach",
   "coords": [
-   1080,
-   3325
+   1813,
+   857
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Road/water exit visible on the map; exact exfil trigger zone unverified.",
-  "confidence": "approx"
+  "notes": "Mobile fence: buys stolen goods in the field. Vans can move between wipes.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "fence-dt-underpass",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "fence",
+  "title": "Fence Van \u00b7 Downtown underpass",
+  "coords": [
+   3324,
+   1571
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Mobile fence: buys stolen goods in the field. Vans can move between wipes.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "fence-dt-south",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "fence",
+  "title": "Fence Van \u00b7 south Downtown",
+  "coords": [
+   3144,
+   2375
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Mobile fence: buys stolen goods in the field. Vans can move between wipes.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "fence-sb-pier",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "fence",
+  "title": "Fence Van \u00b7 Sunny Beach pier",
+  "coords": [
+   1249,
+   2848
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Mobile fence: buys stolen goods in the field. Vans can move between wipes.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "cargo-liquor-sb",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange \u00b7 Sunny Beach",
+  "coords": [
+   969,
+   2125
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "cargo-sb-pier",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange \u00b7 Sunny Beach pier",
+  "coords": [
+   1240,
+   2854
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "cargo-lh-beach",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange \u00b7 Loraine Hills beach",
+  "coords": [
+   1819,
+   854
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "cargo-dt-south",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange \u00b7 south Downtown",
+  "coords": [
+   3147,
+   2372
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "cargo-dt-underpass",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange \u00b7 Downtown underpass",
+  "coords": [
+   3312,
+   1565
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "cargo-downtown",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange \u00b7 Downtown",
+  "coords": [
+   3468,
+   1782
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Valuable Cargo event exchange point. Drawing a weapon drops carried cargo.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-strip-club",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Strip Club",
+  "coords": [
+   679,
+   2233
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-sb-1",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Sunny Beach 1",
+  "coords": [
+   744,
+   1522
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-liquor-sb-1",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Liquor Store: Sunny Beach 1",
+  "coords": [
+   959,
+   1973
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-liquor-sb-2",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Liquor Store: Sunny Beach 2",
+  "coords": [
+   1040,
+   2131
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-sb-pier",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Fence Van: Sunny Beach pier",
+  "coords": [
+   1277,
+   2787
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-hotel-sb",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Hotel: south Sunny Beach (east)",
+  "coords": [
+   1308,
+   2422
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-sb-2",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Sunny Beach 2",
+  "coords": [
+   1458,
+   1380
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-lh-house-ne",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Loraine Hills house (north-east)",
+  "coords": [
+   1536,
+   702
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-police-1",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Police Station 1",
+  "coords": [
+   1773,
+   2224
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-parkside-1",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Parkside 1",
+  "coords": [
+   1801,
+   1754
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-parkside-2",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Parkside 2",
+  "coords": [
+   1913,
+   1899
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-police-2",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Police Station 2",
+  "coords": [
+   1953,
+   2375
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-gallery",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Art Gallery",
+  "coords": [
+   2087,
+   2607
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-hospital",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Hospital",
+  "coords": [
+   2181,
+   2412
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-gas",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Gas Station",
+  "coords": [
+   2907,
+   2054
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-downtown",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Downtown",
+  "coords": [
+   2913,
+   1129
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-jewelry-dt",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Jewelry Store: Downtown",
+  "coords": [
+   3122,
+   2180
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-equipment-dt",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Equipment Store: Downtown",
+  "coords": [
+   3259,
+   2693
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-dt-underpass",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Fence Van: Downtown underpass",
+  "coords": [
+   3399,
+   1763
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-liquor-ne-dt",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Liquor Store: north-east Downtown",
+  "coords": [
+   3642,
+   1525
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "parking-liquor-dt",
+  "mapId": "looty-bay",
+  "category": "vendor",
+  "subcategory": "parking",
+  "title": "Parking Terminal \u00b7 Liquor Store: Downtown",
+  "coords": [
+   3732,
+   2029
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Rent a parking spot for your car. Rentals can't be upgraded; a house garage is the upgrade path.",
+  "confidence": "confirmed-location"
  },
  {
   "id": "district-highlands",
@@ -809,7 +1319,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 3 district. Central district: the clan holding Highlands provides the Shadow Governor, who taxes all other clans.",
+  "notes": "Level 3 district. This district has its own Sales Center; only its plot tenants can sell there. Central district: the clan holding Highlands provides the Shadow Governor, who taxes all other clans.",
   "confidence": "confirmed-location"
  },
  {
@@ -826,7 +1336,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 2 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 2 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -843,7 +1353,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 2 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 2 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -860,7 +1370,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 2 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 2 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -877,7 +1387,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 1 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -894,7 +1404,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 1 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -911,7 +1421,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 1 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -928,7 +1438,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 1 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -945,7 +1455,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 1 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -962,7 +1472,7 @@
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Level 1 district. Plot costs and tax rates unverified \u2014 check in game.",
+  "notes": "Level 1 district. This district has its own Sales Center; only its plot tenants can sell there. Plot costs and tax rates unverified \u2014 check in game.",
   "confidence": "confirmed-location"
  },
  {
@@ -972,15 +1482,49 @@
   "subcategory": "city",
   "title": "Looty Bay (city)",
   "coords": [
-   2241,
-   1408
+   2260,
+   1492
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "The city for heists, deals, armored raids and murders. Position read from the map image.",
-  "confidence": "approx"
+  "notes": "The city for heists, deals, armored raids and murders. East coast, two bridge exits.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "place-prison",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "prison",
+  "title": "Prison",
+  "coords": [
+   403,
+   792
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Northwest desert. Surrender to Feds and weekly-wipe sentencing send you here; the prison escape is the tutorial.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "place-motel",
+  "mapId": "desert",
+  "category": "territory",
+  "subcategory": "motel",
+  "title": "Lenny's Motel (hub)",
+  "coords": [
+   590,
+   1259
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Your hub: Lenny's shop, shipments, unlock tree and the Barter dealer's secret door.",
+  "confidence": "confirmed-location"
  },
  {
   "id": "motel-lenny",
@@ -1034,105 +1578,530 @@
   "confidence": "confirmed-location"
  },
  {
-  "id": "sc-sell",
+  "id": "sc-buyer",
   "mapId": "sales-center",
   "category": "vendor",
   "subcategory": "sell",
-  "title": "Sell Counter",
+  "title": "Buyer",
   "coords": [
-   310,
-   250
+   544,
+   518
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Only tenants of the district can sell at its Sales Center; sale bonus scales with district level.",
+  "notes": "Sells your stolen goods. Only tenants of the district can sell at its Sales Center; sale bonus scales with district level. Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.",
   "confidence": "confirmed-location"
  },
  {
-  "id": "sc-laptop",
+  "id": "sc-cargo",
   "mapId": "sales-center",
   "category": "vendor",
-  "subcategory": "trade-laptop",
-  "title": "Trade Laptop",
+  "subcategory": "cargo",
+  "title": "Cargo Exchange",
   "coords": [
-   310,
-   530
+   547,
+   518
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Vendor tier equals your plot's district level: I without a plot, II at level 2, III at level 3.",
+  "notes": "Exchange point for Valuable Cargo.",
   "confidence": "confirmed-location"
  },
  {
-  "id": "sc-hangar",
+  "id": "sc-middle-man",
+  "mapId": "sales-center",
+  "category": "vendor",
+  "subcategory": "npc",
+  "title": "Middle Man",
+  "coords": [
+   550,
+   538
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sales Center NPC.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-informant",
+  "mapId": "sales-center",
+  "category": "vendor",
+  "subcategory": "npc",
+  "title": "Informant",
+  "coords": [
+   518,
+   483
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Sells intel.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-utility",
   "mapId": "sales-center",
   "category": "loot",
-  "subcategory": "vehicle",
-  "title": "Hangar Bay",
+  "subcategory": "poi",
+  "title": "Utility Room",
   "coords": [
-   800,
-   390
+   572,
+   500
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": null,
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-radio",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "poi",
+  "title": "Radio",
+  "coords": [
+   512,
+   556
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Radio intel point.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-heli",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "spawn",
+  "title": "Helicopter Spawn",
+  "coords": [
+   579,
+   490
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Helicopters spawn on the airstrip apron.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-vehicle-1",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "spawn",
+  "title": "Vehicle Spawn #1",
+  "coords": [
+   908,
+   469
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
   "notes": "Better cars need a higher-level district.",
-  "confidence": "approx"
- },
- {
-  "id": "prison-start",
-  "mapId": "prison",
-  "category": "loot",
-  "subcategory": "start",
-  "title": "Tutorial Start (your cell)",
-  "coords": [
-   260,
-   250
-  ],
-  "requiredTool": null,
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Prison escape is the tutorial and the first step of the beginner route.",
   "confidence": "confirmed-location"
  },
  {
-  "id": "prison-armory",
-  "mapId": "prison",
-  "category": "heist",
-  "subcategory": "armory",
-  "title": "Prison Armory",
+  "id": "sc-vehicle-2",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "spawn",
+  "title": "Vehicle Spawn #2",
   "coords": [
-   940,
-   250
-  ],
-  "requiredTool": "Armory ID Card (Barter: Evidence)",
-  "respawnSec": null,
-  "lootTable": [],
-  "imageUrl": null,
-  "notes": "Police armories are listed heist targets; the armory ID Card trades for Evidence at the Barter.",
-  "confidence": "reported"
- },
- {
-  "id": "prison-exit",
-  "mapId": "prison",
-  "category": "vendor",
-  "subcategory": "exfil",
-  "title": "Gate House Exit",
-  "coords": [
-   940,
-   540
+   354,
+   117
   ],
   "requiredTool": null,
   "respawnSec": null,
   "lootTable": [],
   "imageUrl": null,
-  "notes": "Escape route.",
-  "confidence": "approx"
+  "notes": "Better cars need a higher-level district.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-vehicle-3",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "spawn",
+  "title": "Vehicle Spawn #3",
+  "coords": [
+   530,
+   513
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Better cars need a higher-level district.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-vehicle-4",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "spawn",
+  "title": "Vehicle Spawn #4",
+  "coords": [
+   193,
+   925
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Better cars need a higher-level district.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-trash-1",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "trash",
+  "title": "Trash Bin #1",
+  "coords": [
+   489,
+   504
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Searchable.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-trash-2",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "trash",
+  "title": "Trash Bin #2",
+  "coords": [
+   587,
+   517
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Searchable.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-treasure-1",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "treasure",
+  "title": "Treasure #1",
+  "coords": [
+   470,
+   337
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Treasure spot on the compound.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-treasure-2",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "treasure",
+  "title": "Treasure #2",
+  "coords": [
+   780,
+   766
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Treasure spot on the compound.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-door-1",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "door",
+  "title": "Door #1",
+  "coords": [
+   545,
+   460
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Door on the main building; some doors are locked.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-door-2",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "door",
+  "title": "Door #2",
+  "coords": [
+   535,
+   539
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Door on the main building; some doors are locked.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-door-3",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "door",
+  "title": "Door #3",
+  "coords": [
+   571,
+   517
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Door on the main building; some doors are locked.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-door-4",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "door",
+  "title": "Door #4",
+  "coords": [
+   538,
+   527
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Door on the main building; some doors are locked.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-door-5",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "door",
+  "title": "Door #5",
+  "coords": [
+   528,
+   470
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Door on the main building; some doors are locked.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "sc-door-6",
+  "mapId": "sales-center",
+  "category": "loot",
+  "subcategory": "door",
+  "title": "Door #6",
+  "coords": [
+   583,
+   518
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Door on the main building; some doors are locked.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-tattoo",
+  "mapId": "prison",
+  "category": "vendor",
+  "subcategory": "npc",
+  "title": "Tattoo Artist",
+  "coords": [
+   542,
+   355
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Prison NPC.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-taskboard",
+  "mapId": "prison",
+  "category": "vendor",
+  "subcategory": "service",
+  "title": "Task Board",
+  "coords": [
+   548,
+   165
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Prison jobs board.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-phone",
+  "mapId": "prison",
+  "category": "vendor",
+  "subcategory": "service",
+  "title": "Phone",
+  "coords": [
+   365,
+   140
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": null,
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-mailbox",
+  "mapId": "prison",
+  "category": "vendor",
+  "subcategory": "service",
+  "title": "Mailbox",
+  "coords": [
+   507,
+   144
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": null,
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-yard",
+  "mapId": "prison",
+  "category": "territory",
+  "subcategory": "area",
+  "title": "Yard",
+  "coords": [
+   433,
+   136
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": null,
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-gym",
+  "mapId": "prison",
+  "category": "territory",
+  "subcategory": "area",
+  "title": "Gym",
+  "coords": [
+   433,
+   614
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": null,
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-west-block",
+  "mapId": "prison",
+  "category": "territory",
+  "subcategory": "area",
+  "title": "West Block",
+  "coords": [
+   318,
+   524
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "Cell block.",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-execution",
+  "mapId": "prison",
+  "category": "loot",
+  "subcategory": "interaction",
+  "title": "Execution",
+  "coords": [
+   372,
+   559
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "In-game interaction point (named as-is in the game).",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-prank",
+  "mapId": "prison",
+  "category": "loot",
+  "subcategory": "interaction",
+  "title": "Prank",
+  "coords": [
+   310,
+   404
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "In-game interaction point (named as-is in the game).",
+  "confidence": "confirmed-location"
+ },
+ {
+  "id": "prison-spit",
+  "mapId": "prison",
+  "category": "loot",
+  "subcategory": "interaction",
+  "title": "Spit",
+  "coords": [
+   443,
+   251
+  ],
+  "requiredTool": null,
+  "respawnSec": null,
+  "lootTable": [],
+  "imageUrl": null,
+  "notes": "In-game interaction point (named as-is in the game).",
+  "confidence": "confirmed-location"
  }
 ]
