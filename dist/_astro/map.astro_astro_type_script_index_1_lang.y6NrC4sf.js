@@ -1,1 +1,0 @@
-import"https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js";

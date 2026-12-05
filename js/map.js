@@ -70,6 +70,7 @@ function buildLayers() {
   const vis = visibleCategories();
   const finder = document.getElementById('item-finder').value.trim().toLowerCase();
   const mapsMarkers = ALL.filter(m => m.mapId === currentMap);
+  const visMarkers = [], visUser = [];
   for (const m of mapsMarkers) {
     if (finder && !(m.title.toLowerCase().includes(finder) ||
         (m.lootTable || []).some(l => (l.itemId || '').replaceAll('-', ' ').includes(finder)) ||
@@ -77,10 +78,12 @@ function buildLayers() {
         (m.requiredTool || '').toLowerCase().includes(finder))) continue;
     if (vis[m.category] === false) continue;
     (layerGroups[m.category] ||= L.layerGroup()).addLayer(markerIcon(m).on('click', () => openInspector(m)));
+    visMarkers.push(m);
   }
   // user pins
   if (vis.user !== false) {
     for (const p of userPins.filter(p => p.mapId === currentMap)) {
+      visUser.push(p);
       (layerGroups.user ||= L.layerGroup()).addLayer(
         markerIcon({ category: 'user', coords: p.coords }).bindTooltip(p.note || 'My pin')
           .on('contextmenu', () => { userPins = userPins.filter(q => q !== p); localStorage.setItem('rr-user-pins-v1', JSON.stringify(userPins)); buildLayers(); })
@@ -90,6 +93,8 @@ function buildLayers() {
   Object.entries(layerGroups).forEach(([k, g]) => g.addTo(map));
   buildHeat(mapsMarkers);
   renderLayerPanel(mapsMarkers);
+  window.__lastMarkers = { mapId: currentMap, markers: visMarkers, userPins: visUser };
+  window.dispatchEvent(new CustomEvent('rr:markers', { detail: window.__lastMarkers }));
 }
 
 function buildHeat(mapsMarkers) {
@@ -125,6 +130,7 @@ function renderLayerPanel(mapsMarkers) {
 
 /* inspector */
 let currentMarker = null;
+window.__openInspector = (m) => openInspector(m);
 function openInspector(m) {
   currentMarker = m;
   const ins = document.getElementById('inspector');
@@ -215,11 +221,33 @@ document.getElementById('heat-toggle').addEventListener('click', (e) => {
 });
 document.querySelectorAll('[data-map-btn]').forEach(b => b.addEventListener('click', () => setMap(b.dataset.mapBtn)));
 
+/* 2D / 2.5D view toggle */
+let isoOn = false;
+const viewToggleBtn = document.getElementById('view-toggle');
+function setIso(on) {
+  isoOn = on;
+  viewToggleBtn.classList.toggle('bg-amber', on);
+  viewToggleBtn.classList.toggle('text-ink', on);
+  document.getElementById('iso-view').classList.toggle('hidden', !on);
+  document.getElementById('map').style.visibility = on ? 'hidden' : '';
+  ['route-toggle', 'pin-toggle'].forEach(id => {
+    const b = document.getElementById(id);
+    b.classList.toggle('opacity-40', on);
+    b.classList.toggle('pointer-events-none', on);
+  });
+  if (on && window.ISO) ISO.show(currentMap);
+  const url = new URL(location);
+  if (on) url.searchParams.set('view', 'iso'); else url.searchParams.delete('view');
+  history.replaceState(null, '', url);
+}
+viewToggleBtn.addEventListener('click', () => setIso(!isoOn));
+
 /* item finder datalist */
 document.getElementById('item-list').innerHTML = items.map(i => `<option value="${i.name}">`).join('');
 
 /* boot */
 setMap(currentMap);
+if (params.get('view') === 'iso') setIso(true);
 const pinId = params.get('pin');
 if (pinId) {
   const m = ALL.find(x => x.id === pinId);
